@@ -98,6 +98,21 @@ const definitions = {
       area("description", "Description"),
     ]),
   ]),
+
+ TWO_COLUMN: section("Two-column content", [
+    text("heading", "Optional section heading (full width)"),
+    text("leftHeading", "Left column heading"),
+    area("leftBody", "Left column text (supports **bold** and [text](url))"),
+    array("leftBullets", "Left column bullet points", [
+      text("text", "Bullet item (supports **bold** and [text](url))"),
+    ]),
+    text("rightHeading", "Right column heading"),
+    area("rightBody", "Right column text (supports **bold** and [text](url))"),
+    array("rightBullets", "Right column bullet points", [
+      text("text", "Bullet item (supports **bold** and [text](url))"),
+    ]),
+  ]),
+  
   SCHEDULE: section("Schedule / fees / table", [
     text("heading", "Heading"),
     text("leftLabel", "First column"),

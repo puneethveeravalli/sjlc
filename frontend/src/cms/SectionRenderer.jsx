@@ -33,6 +33,30 @@ function Picture({ url, alt = '', className }) {
   ) : null;
 }
 
+function RichText({ text = '' }) {
+  if (!text) return null;
+  const parts = String(text).split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (linkMatch) {
+          return (
+            <SafeLink key={i} url={linkMatch[2]} className="cms-inline-link">
+              {linkMatch[1]}
+            </SafeLink>
+          );
+        }
+        const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
+        if (boldMatch) {
+          return <strong key={i}>{boldMatch[1]}</strong>;
+        }
+        return <span key={i}>{part}</span>;
+      })}
+    </>
+  );
+}
+
 function formatEventDateUpper(value) {
   if (!value) return '';
   const d = new Date(value);
@@ -385,6 +409,56 @@ function Section({ s }) {
               <p>{l.description}</p>
             </div>
           ))}
+        </section>
+      );
+
+    case 'TWO_COLUMN':
+      return (
+        <section className="container cms-public-section cms-two-col">
+          {d.heading && <h2 className="cms-two-col-heading">{d.heading}</h2>}
+          <div className="cms-two-col-grid">
+            {/* Left Column */}
+            <div className="cms-two-col-item">
+              {d.leftHeading && (
+                <h3 className="cms-two-col-subheading">{d.leftHeading}</h3>
+              )}
+              {d.leftBody && (
+                <div className="cms-prose">
+                  <RichText text={d.leftBody} />
+                </div>
+              )}
+              {d.leftBullets?.length > 0 && (
+                <ul className="cms-two-col-list">
+                  {d.leftBullets.map((item, idx) => (
+                    <li key={idx}>
+                      <RichText text={item.text} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            {/* Right Column */}
+            <div className="cms-two-col-item">
+              {d.rightHeading && (
+                <h3 className="cms-two-col-subheading">{d.rightHeading}</h3>
+              )}
+              {d.rightBody && (
+                <div className="cms-prose">
+                  <RichText text={d.rightBody} />
+                </div>
+              )}
+              {d.rightBullets?.length > 0 && (
+                <ul className="cms-two-col-list">
+                  {d.rightBullets.map((item, idx) => (
+                    <li key={idx}>
+                      <RichText text={item.text} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         </section>
       );
 
