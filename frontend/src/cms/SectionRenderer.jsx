@@ -273,7 +273,7 @@ function Feed({ data, type }) {
   );
 }
 
-function Section({ s }) {
+function Section({ s, isHome = false }) {
   const d = s.data || {};
   const alignment = d.alignment || 'left';
   const alignClass = `cms-align-${alignment}`;
@@ -352,6 +352,43 @@ function Section({ s }) {
       );
 
     case 'CARDS':
+      if (isHome && !d.heading) {
+        return (
+          <section className="cms-feature-strip-wrap">
+            <div
+              className={`cms-feature-strip cms-feature-strip--cols-${d.columns || 3}`}
+            >
+              {d.items?.map((c, i) => (
+                <article className="cms-feature-tile" key={i}>
+                  <Picture
+                    url={c.imageUrl}
+                    alt={c.imageAlt || c.title}
+                    className="cms-feature-tile-img"
+                  />
+                  <div className="cms-feature-tile-overlay" />
+                  <div className="cms-feature-tile-content">
+                    <h3>{c.title}</h3>
+                    <div className="cms-feature-tile-reveal">
+                      <div className="cms-feature-tile-reveal-inner">
+                        {c.body && <p className="cms-prose">{c.body}</p>}
+                        {c.url && (
+                          <SafeLink
+                            className="cms-feature-tile-btn"
+                            url={c.url}
+                          >
+                            {c.buttonLabel || c.title}
+                          </SafeLink>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      }
+
       return (
         <section className="container cms-public-section">
           {d.heading && <h2>{d.heading}</h2>}
@@ -455,24 +492,73 @@ function Section({ s }) {
   }
 }
 
+function WorshipCard({ data }) {
+  const d = data || {};
+  return (
+    <aside className="worship-card">
+      <div className="worship-card-label">{d.heading || 'WORSHIP'}</div>
+      {d.address && (
+        <div className="worship-card-address">
+          <SafeLink url={d.mapUrl}>{d.address}</SafeLink>
+        </div>
+      )}
+      {Array.isArray(d.times) && d.times.length > 0 && (
+        <div className="worship-times">
+          {d.times.map((t, i) => (
+            <div className="worship-time-col" key={i}>
+              <div className="worship-day">{t.day}</div>
+              <div className="worship-hour">{t.time}</div>
+            </div>
+          ))}
+        </div>
+      )}
+    </aside>
+  );
+}
+
 export default function SectionRenderer({ sections = [], page = null }) {
   const enabled = sections.filter((s) => s.enabled);
   const isHome = !page || page.slug === 'home' || page.sectionGroup === 'HOME';
   const heroIndex = enabled.findIndex((s) => s.type === 'HERO');
 
-  return (
-    <>
-      {enabled.map((s, idx) => (
+  const blocks = [];
+  for (let i = 0; i < enabled.length; i += 1) {
+    const s = enabled[i];
+    const next = enabled[i + 1];
+    if (s.type === 'HERO' && next?.type === 'WORSHIP') {
+      blocks.push(
         <div key={s.id}>
-          <Section s={s} />
-          {!isHome && idx === heroIndex && (
+          <div className="hero-wrapper">
+            <Section s={s} />
+            <WorshipCard data={next.data} />
+          </div>
+          {!isHome && i === heroIndex && (
             <SubNav
               sectionGroup={page.sectionGroup}
               activeSlug={page.slug}
             />
           )}
         </div>
-      ))}
+      );
+      i += 1;
+    } else {
+      blocks.push(
+        <div key={s.id}>
+          <Section s={s} isHome={isHome} />
+          {!isHome && i === heroIndex && (
+            <SubNav
+              sectionGroup={page.sectionGroup}
+              activeSlug={page.slug}
+            />
+          )}
+        </div>
+      );
+    }
+  }
+
+  return (
+    <>
+      {blocks}
       {!isHome && heroIndex === -1 && (
         <SubNav
           sectionGroup={page.sectionGroup}

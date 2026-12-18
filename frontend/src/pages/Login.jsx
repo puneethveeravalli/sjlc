@@ -5,8 +5,8 @@ import SiteFooter from '../components/SiteFooter';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('admin@example.com');
+  const [password, setPassword] = useState('Admin@16090912');
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
