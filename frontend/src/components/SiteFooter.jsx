@@ -1,0 +1,2 @@
+import {useSite} from '../cms/useSite';import {SafeLink} from '../cms/SectionRenderer';
+export default function SiteFooter(){const site=useSite();if(!site)return null;return <footer className="site-footer"><div className="container"><strong>{site.footerTitle}</strong><p className="cms-prose">{site.footerText}</p><div className="cms-public-buttons">{site.footerLinks.map((item,i)=><SafeLink key={i} url={item.url}>{item.label}</SafeLink>)}</div><p>© {new Date().getFullYear()} {site.copyright}</p></div></footer>}
