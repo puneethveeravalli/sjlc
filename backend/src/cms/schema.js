@@ -350,6 +350,34 @@ const siteFields = [
     text("label", "Label"),
     link("url", "Destination"),
   ]),
+  link("socialCcb", "CCB / Church URL"),
+  link("socialFacebook", "Facebook URL"),
+  link("socialYouTube", "YouTube URL"),
+  link("socialInstagram", "Instagram URL"),
+  text("socialEmail", "Footer Email"),
+  text("contactHeading", "Contact left heading", "Visit or Reach Out"),
+  area(
+    "contactSubtitle",
+    "Contact left subtitle",
+    "Stop by for worship, give our office a call during the week, or send us a note using the form."
+  ),
+  area(
+    "contactAddress",
+    "Contact address",
+    "5952 Franconia Road\nAlexandria, VA 22310"
+  ),
+  text("contactPhone", "Contact phone", "(703) 971-2210"),
+  text("contactEmail", "Contact email", "office@sjlc.com"),
+  area(
+    "contactOfficeHours",
+    "Contact office hours",
+    "Monday – Friday\n9:00 AM – 4:00 PM"
+  ),
+  area(
+    "contactNote",
+    "Contact bottom note",
+    "Looking for a specific ministry or pastoral visit? Select the topic in the form and your message will go straight to the right team."
+  ),
   text("copyright", "Copyright"),
   field("primaryColor", "Primary colour", "color", "#7a1818"),
   field("accentColor", "Accent colour", "color", "#c6a15b"),
@@ -359,7 +387,6 @@ const siteFields = [
     "sans-serif",
   ]),
 ];
-
 const defaultValues = (fields) =>
   Object.fromEntries(fields.map((f) => [f.key, structuredClone(f.default)]));
 

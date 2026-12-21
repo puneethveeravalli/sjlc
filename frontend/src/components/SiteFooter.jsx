@@ -1,143 +1,124 @@
 import { Link } from 'react-router-dom';
+import { useSite } from '../cms/useSite';
 
-export default function SiteFooter({ settings = {} }) {
-  const year = new Date().getFullYear();
-  const address = settings.address || '5952 Franconia Road, Alexandria, VA 22310';
-  const phone = settings.phone || '(703) 971-2210';
-  const email = settings.email || 'office@sjlc.com';
-  const logoUrl = settings.logoUrl || '/images/sjlc-wordmark.png';
+export default function SiteFooter() {
+  const site = useSite();
+  const social = {
+    ccb: site?.socialCcb,
+    facebook: site?.socialFacebook,
+    youtube: site?.socialYouTube,
+    instagram: site?.socialInstagram,
+    email: site?.socialEmail,
+  };
+
+  const emailHref = social.email
+    ? social.email.startsWith('mailto:')
+      ? social.email
+      : `mailto:${social.email}`
+    : '';
 
   return (
     <footer className="sjlc-footer">
-      {/* Top Band: Social & Live Icons */}
+      {/* Social Icons Band */}
       <div className="sjlc-footer-social-band">
-        <div className="container sjlc-footer-social-row">
-          {/* Live Stream (58px) */}
-          <a
-            href={settings.liveUrl || 'https://www.sjlc.com/live'}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Watch Live"
-            className="sjlc-footer-icon-link sjlc-footer-icon-link--special"
-          >
-            <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <circle cx="13" cy="14" r="6.5" />
-              <circle cx="19" cy="16" r="6.5" />
-              <circle cx="14" cy="19.5" r="5" />
-            </svg>
-          </a>
+        <div className="sjlc-footer-social-row">
+          {social.ccb && (
+            <a
+              href={social.ccb}
+              target="_blank"
+              rel="noreferrer"
+              className="sjlc-footer-icon-link"
+              aria-label="CCB"
+            >
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <circle cx="9.5" cy="12" r="4.5" />
+                <circle cx="14.5" cy="12" r="4.5" />
+              </svg>
+            </a>
+          )}
 
-          {/* Facebook (53px) */}
-          <a
-            href={settings.facebookUrl || 'https://www.facebook.com'}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Facebook"
-            className="sjlc-footer-icon-link"
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-            </svg>
-          </a>
+          {social.facebook && (
+            <a
+              href={social.facebook}
+              target="_blank"
+              rel="noreferrer"
+              className="sjlc-footer-icon-link"
+              aria-label="Facebook"
+            >
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z" />
+              </svg>
+            </a>
+          )}
 
-          {/* YouTube (53px) */}
-          <a
-            href={settings.youtubeUrl || 'https://www.youtube.com'}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="YouTube"
-            className="sjlc-footer-icon-link"
-          >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.25 3.6-6.25 3.6z" />
-            </svg>
-          </a>
+          {social.youtube && (
+            <a
+              href={social.youtube}
+              target="_blank"
+              rel="noreferrer"
+              className="sjlc-footer-icon-link"
+              aria-label="YouTube"
+            >
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z" />
+              </svg>
+            </a>
+          )}
 
-          {/* Instagram (53px) */}
-          <a
-            href={settings.instagramUrl || 'https://www.instagram.com'}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Instagram"
-            className="sjlc-footer-icon-link"
-          >
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-              <circle cx="12" cy="12" r="4.2" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
+          {social.instagram && (
+            <a
+              href={social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="sjlc-footer-icon-link"
+              aria-label="Instagram"
+            >
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+          )}
 
-          {/* Email (53px) */}
-          <a
-            href={`mailto:${email}`}
-            aria-label="Email us"
-            className="sjlc-footer-icon-link"
-          >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
-              <path d="M3 7l9 6 9-6" />
-            </svg>
-          </a>
+          {emailHref && (
+            <a
+              href={emailHref}
+              className="sjlc-footer-icon-link"
+              aria-label="Email"
+            >
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </a>
+          )}
         </div>
       </div>
 
-      {/* Bottom Band: Logo with Horizontal Lines + Address, Admin Login & Credit */}
+      {/* Bottom Brand Band */}
       <div className="sjlc-footer-bottom-band">
         <div className="container sjlc-footer-bottom-inner">
           <div className="sjlc-footer-brand-row">
             <span className="sjlc-footer-line" />
             <Link to="/" className="sjlc-footer-brand">
-              <img
-                src={logoUrl}
-                alt="St. John's Lutheran Church"
-                className="sjlc-footer-logo"
-              />
+              {site?.logoUrl ? (
+                <img src={site.logoUrl} alt={site.logoAlt || 'SJLC'} className="sjlc-footer-logo" />
+              ) : (
+                <span className="sjlc-footer-brand-title">{site?.siteName || "St. John's"}</span>
+              )}
             </Link>
             <span className="sjlc-footer-line" />
           </div>
 
           <p className="sjlc-footer-contact">
-            <span>
-              {address}, {phone},{' '}
-              <a href={`mailto:${email}`} className="sjlc-footer-contact-link">
-                {email}
-              </a>
-            </span>
-
+            <span>{site?.address || '5952 Franconia Road, Alexandria, VA 22310'}</span>
             <Link to="/login" className="sjlc-footer-admin-pill">
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
               Admin Login
             </Link>
           </p>
-
-         <p className="sjlc-footer-copy">
-            © {year} St. John&apos;s Lutheran Church.
-          </p>
-
-          <p className="sjlc-footer-dev-credit">
-            Website developed and managed by{' '}
-            <a
-              href="https://nuhvin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sjlc-footer-accent-link"
-            >
-              Nuhvin Global Services Pvt. Ltd.
-            </a>
+          <p className="sjlc-footer-copy">
+            © {new Date().getFullYear()} {site?.siteName || "St. John's Lutheran Church"}. All rights reserved.
           </p>
         </div>
       </div>

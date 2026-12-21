@@ -643,6 +643,33 @@ export function SiteEditor({ schema, onDirty }) {
 
   if (!doc || !schema) return <p>{msg || "Loading settings…"}</p>;
 
+  const socialKeys = [
+    "socialCcb",
+    "socialFacebook",
+    "socialYouTube",
+    "socialInstagram",
+    "socialEmail",
+  ];
+  const contactKeys = [
+    "contactHeading",
+    "contactSubtitle",
+    "contactAddress",
+    "contactPhone",
+    "contactEmail",
+    "contactOfficeHours",
+    "contactNote",
+  ];
+
+  const generalFields = schema.siteFields.filter(
+    (f) => !socialKeys.includes(f.key) && !contactKeys.includes(f.key)
+  );
+  const socialFields = schema.siteFields.filter((f) =>
+    socialKeys.includes(f.key)
+  );
+  const contactFields = schema.siteFields.filter((f) =>
+    contactKeys.includes(f.key)
+  );
+
   return (
     <div className="cms-workspace">
       <div className="cms-heading">
@@ -686,7 +713,18 @@ export function SiteEditor({ schema, onDirty }) {
       {msg && <p role="status">{msg}</p>}
 
       <div className="card">
-        <Fields value={draft} fields={schema.siteFields} onChange={setDraft} />
+        <h3>General Header, Navigation &amp; Footer</h3>
+        <Fields value={draft} fields={generalFields} onChange={setDraft} />
+      </div>
+
+      <div className="card">
+        <h3>Footer Social Links</h3>
+        <Fields value={draft} fields={socialFields} onChange={setDraft} />
+      </div>
+
+      <div className="card">
+        <h3>Contact Page Left Panel</h3>
+        <Fields value={draft} fields={contactFields} onChange={setDraft} />
       </div>
 
       <div className="card">

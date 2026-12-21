@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import SiteHeader from '../components/SiteHeader';
 import SiteFooter from '../components/SiteFooter';
+import { useSite } from '../cms/useSite';
 
 const TOPICS = [
   'General Inquiry',
@@ -14,6 +15,24 @@ const TOPICS = [
 ];
 
 export default function ContactPage() {
+  const site = useSite();
+
+  const contactHeading = site?.contactHeading || 'Visit or Reach Out';
+  const contactSubtitle =
+    site?.contactSubtitle ||
+    'Stop by for worship, give our office a call during the week, or send us a note using the form.';
+  const contactAddress =
+    site?.contactAddress || '5952 Franconia Road\nAlexandria, VA 22310';
+  const contactPhone = site?.contactPhone || '(703) 971-2210';
+  const contactEmail = site?.contactEmail || 'office@sjlc.com';
+  const contactOfficeHours =
+    site?.contactOfficeHours || 'Monday – Friday\n9:00 AM – 4:00 PM';
+  const contactNote =
+    site?.contactNote ||
+    'Looking for a specific ministry or pastoral visit? Select the topic in the form and your message will go straight to the right team.';
+
+  const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, '')}`;
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -90,10 +109,9 @@ export default function ContactPage() {
               <div className="contact-info-overlay" aria-hidden="true" />
 
               <div className="contact-info-content">
-                <h2 className="contact-info-heading">Visit or Reach Out</h2>
-                <p className="contact-info-lead">
-                  Stop by for worship, give our office a call during the week, or
-                  send us a note using the form.
+                <h2 className="contact-info-heading">{contactHeading}</h2>
+                <p className="contact-info-lead" style={{ whiteSpace: 'pre-line' }}>
+                  {contactSubtitle}
                 </p>
 
                 <ul className="contact-info-list">
@@ -106,7 +124,7 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <strong>Address</strong>
-                      <p>5952 Franconia Road<br />Alexandria, VA 22310</p>
+                      <p style={{ whiteSpace: 'pre-line' }}>{contactAddress}</p>
                     </div>
                   </li>
 
@@ -118,7 +136,7 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <strong>Phone</strong>
-                      <p><a href="tel:+17039712210">(703) 971-2210</a></p>
+                      <p><a href={phoneHref}>{contactPhone}</a></p>
                     </div>
                   </li>
 
@@ -131,7 +149,7 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <strong>Email</strong>
-                      <p><a href="mailto:office@sjlc.com">office@sjlc.com</a></p>
+                      <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
                     </div>
                   </li>
 
@@ -144,16 +162,15 @@ export default function ContactPage() {
                     </span>
                     <div>
                       <strong>Office Hours</strong>
-                      <p>Monday – Friday<br />9:00 AM – 4:00 PM</p>
+                      <p style={{ whiteSpace: 'pre-line' }}>{contactOfficeHours}</p>
                     </div>
                   </li>
                 </ul>
 
                 <div className="contact-info-divider" />
 
-                <p className="contact-info-note">
-                  Looking for a specific ministry or pastoral visit? Select the topic
-                  in the form and your message will go straight to the right team.
+                <p className="contact-info-note" style={{ whiteSpace: 'pre-line' }}>
+                  {contactNote}
                 </p>
               </div>
             </aside>

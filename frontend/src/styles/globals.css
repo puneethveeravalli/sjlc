@@ -4305,3 +4305,12 @@ line-height: 1.8;
     gap: 28px;
   }
 }
+
+.sjlc-footer-icon-link svg {
+  width: 32px;
+  height: 32px;
+}
+
+.sjlc-footer-social-row {
+  gap: 52px; 
+}

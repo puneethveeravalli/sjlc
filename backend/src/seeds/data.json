@@ -7,7 +7,7 @@
       "createdAt": "2026-12-17T15:10:12.951Z",
       "isActive": true,
       "name": "Church Department",
-      "updatedAt": "2026-12-21T10:08:46.962Z"
+      "updatedAt": "2026-12-21T11:21:07.966Z"
     },
     {
       "_id": "6b23fb55db8445a7f2a23fb8",
@@ -16,7 +16,7 @@
       "createdAt": "2026-12-17T15:10:12.999Z",
       "isActive": true,
       "name": "Preschool Department",
-      "updatedAt": "2026-12-21T10:08:46.982Z"
+      "updatedAt": "2026-12-21T11:21:08.004Z"
     },
     {
       "_id": "6b23fb55db8445a7f2a23fb9",
@@ -25,7 +25,7 @@
       "createdAt": "2026-12-17T15:10:13.013Z",
       "isActive": true,
       "name": "Administration",
-      "updatedAt": "2026-12-21T10:08:46.986Z"
+      "updatedAt": "2026-12-21T11:21:08.013Z"
     }
   ],
   "pages": [
@@ -404,7 +404,7 @@
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.479Z",
-      "updatedAt": "2026-12-21T10:09:39.743Z",
+      "updatedAt": "2026-12-21T10:31:34.019Z",
       "__v": 9
     },
     {
