@@ -9,7 +9,8 @@ import PreschoolStaffDashboard from './pages/PreschoolStaffDashboard';
 import MemberDashboard from './pages/MemberDashboard';
 import ChurchEventsPage from './pages/ChurchEventsPage';
 import EventDetailPage from './pages/EventDetailPage';
-import {PostDetail,SearchPage} from './pages/ContentDetail';
+import TeamMemberDetail from './pages/TeamMemberDetail';
+import { PostDetail, SearchPage } from './pages/ContentDetail';
 
 const RoleGuard = ({ allowedRoles, children }) => {
   const { user, loading } = useAuth();
@@ -27,9 +28,13 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/page/church-events" element={<Navigate to="/events" replace />} />
           <Route path="/page/:slug" element={<DynamicPage />} />
-          <Route path="/posts/:id" element={<PostDetail/>} />
-          <Route path="/search" element={<SearchPage/>} />
+          <Route path="/team/:slug" element={<TeamMemberDetail />} />
+          <Route path="/posts/:id" element={<PostDetail />} />
+          <Route path="/events" element={<ChurchEventsPage />} />
+          <Route path="/events/:id" element={<EventDetailPage />} />
+          <Route path="/search" element={<SearchPage />} />
           <Route path="/login" element={<Login />} />
 
           <Route
@@ -50,9 +55,7 @@ export default function App() {
           />
 
           <Route path="*" element={<Navigate to="/" replace />} />
-          <Route path="/events" element={<ChurchEventsPage />} />
-         <Route path="/events/:id" element={<EventDetailPage />} />
-         <Route path="/page/church-events" element={<Navigate to="/events" replace />} />
+          <Route path="/posts/:id" element={<PostDetail />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

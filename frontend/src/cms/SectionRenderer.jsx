@@ -57,6 +57,14 @@ function RichText({ text = '' }) {
   );
 }
 
+function toSlug(text = '') {
+  return String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function formatEventDateUpper(value) {
   if (!value) return '';
   const d = new Date(value);
@@ -70,6 +78,17 @@ function formatEventDateUpper(value) {
     })
     .toUpperCase();
 }
+function getEmbedUrl(url = '') {
+  const yt = String(url).match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  if (yt) return `https://www.youtube.com/embed/${yt[1]}`;
+
+  const vm = String(url).match(/vimeo\.com\/(\d+)/);
+  if (vm) return `https://player.vimeo.com/video/${vm[1]}`;
+
+  return null;
+}
 
 function formatEventTimeRange(start, end) {
   const s = (start || '').trim().toUpperCase();
@@ -78,12 +97,19 @@ function formatEventTimeRange(start, end) {
   return s || e || '';
 }
 
-function Feed({ data, type }) {
+function Feed({ data, type, isHome = false }) {
   const [rows, setRows] = useState([]);
   const [error, setError] = useState('');
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [filterKey, setFilterKey] = useState('ALL');
+  const [filterValue, setFilterValue] = useState('');
   const isEvent = type === 'EVENTS';
+  const isSermon =
+    type === 'POSTS' && (data.category || 'SERMON').toUpperCase() === 'SERMON';
+    const isBlog = type === 'POSTS' && (data.category || '').toUpperCase() === 'BLOG';
+    const isNewsletter =
+    type === 'POSTS' && (data.category || '').toUpperCase() === 'NEWSLETTER';
 
   useEffect(() => setPage(1), [data.department, data.category, data.limit]);
 
@@ -109,8 +135,6 @@ function Feed({ data, type }) {
           if (!live) return;
 
           const apiEvents = Array.isArray(eventsRes.data) ? eventsRes.data : [];
-
-          // Pull inline events from the Church Events page's CALENDAR section
           const calSection = pageRes.data?.sections?.find((s) => s.type === 'CALENDAR');
           const inlineEvents = (calSection?.data?.events || []).map((ev, idx) => ({
             ...ev,
@@ -118,8 +142,6 @@ function Feed({ data, type }) {
           }));
 
           const merged = [...apiEvents, ...inlineEvents];
-
-          // Only show events on the Home page that have an uploaded image
           const withImage = merged.filter((ev) => {
             const img = ev.imageUrl || ev.image || ev.mediaUrl || '';
             return typeof img === 'string' && img.trim() !== '';
@@ -130,28 +152,79 @@ function Feed({ data, type }) {
         })
         .catch(() => live && setError('Content could not be loaded.'));
     } else {
-      axios
-        .get('/api/public/posts', {
-          params: {
-            dept: data.department,
-            limit: data.limit,
-            page,
-            category: data.category,
-          },
-        })
-        .then((r) => {
+      Promise.all([
+        axios
+          .get('/api/public/posts', {
+            params: {
+              dept: data.department,
+              limit: isHome ? 1 : data.limit,
+              page,
+              category: data.category,
+            },
+          })
+          .catch(() => ({ data: [], headers: {} })),
+        isHome
+          ? axios.get('/api/public/page/sermons').catch(() => ({ data: null }))
+          : Promise.resolve({ data: null }),
+      ])
+        .then(([r, sermonsPageRes]) => {
           if (!live) return;
-          const incoming = Array.isArray(r.data) ? r.data : [];
-          setRows(incoming);
-          setTotal(Number(r.headers['x-total-count'] || incoming.length));
+          const apiPosts = Array.isArray(r.data) ? r.data : [];
+
+          const pageInline = isHome
+            ? sermonsPageRes?.data?.sections?.find((s) => s.type === 'POSTS')?.data?.items || []
+            : [];
+          const rawInline =
+            Array.isArray(data.items) && data.items.length > 0 ? data.items : pageInline;
+
+          const inlinePosts = (Array.isArray(rawInline) ? rawInline : [])
+            .filter((item) => item && item.title)
+            .map((item, idx) => ({
+              ...item,
+              _id: item._id || `inline-post-${idx}`,
+              category: item.category || data.category || 'SERMON',
+            }));
+
+          const merged = [...apiPosts, ...inlinePosts];
+
+          if (isHome) {
+            // Sort newest first so the latest added/updated sermon always appears on Home
+            const latest = [...merged].sort((a, b) => {
+              const dateA = new Date(a.publishedDate || a.updatedAt || a.createdAt || 0).getTime();
+              const dateB = new Date(b.publishedDate || b.updatedAt || b.createdAt || 0).getTime();
+              return dateB - dateA;
+            });
+            setRows(latest.slice(0, 1)); // ALWAYS strictly 1 row on Home page
+          } else {
+            setRows(merged);
+          }
+
+          setTotal(
+            Number(r.headers?.['x-total-count'] || apiPosts.length) + inlinePosts.length
+          );
         })
-        .catch(() => live && setError('Content could not be loaded.'));
+        .catch(() => {
+          if (!live) return;
+          const inlinePosts = (Array.isArray(data.items) ? data.items : [])
+            .filter((item) => item && item.title)
+            .map((item, idx) => ({
+              ...item,
+              _id: item._id || `inline-post-${idx}`,
+              category: item.category || data.category || 'SERMON',
+            }));
+          if (inlinePosts.length > 0) {
+            setRows(isHome ? inlinePosts.slice(0, 1) : inlinePosts);
+            setTotal(inlinePosts.length);
+          } else {
+            setError('Content could not be loaded.');
+          }
+        });
     }
 
     return () => {
       live = false;
     };
-  }, [isEvent, data.department, data.category, data.limit, data.upcoming, page]);
+  }, [isEvent, isHome, data.department, data.category, data.limit, data.upcoming, data.items, page]);
 
   if (isEvent) {
     return (
@@ -256,40 +329,406 @@ function Feed({ data, type }) {
       </section>
     );
   }
+  // BLOGS PAGE: 3-column image card grid
+  if (isBlog) {
+    return (
+      <section className="container cms-blog-section">
+        {data.heading && <h2 className="cms-blog-heading">{data.heading}</h2>}
+
+        {error ? (
+          <p role="alert">{error}</p>
+        ) : rows.length === 0 ? (
+          <p className="cms-sermons-empty">
+            {data.emptyMessage || 'No blog posts published.'}
+          </p>
+        ) : (
+          <div className="cms-blog-grid">
+            {rows.map((r) => {
+              const isInline = String(r._id).startsWith('inline-post-');
+              const detailProps = {
+                to: `/posts/${r._id}`,
+                state: isInline ? { post: r } : undefined,
+              };
+
+              return (
+                <article className="cms-blog-card" key={r._id}>
+                  <Link {...detailProps} className="cms-blog-card-img-link">
+                    <Picture
+                      url={r.imageUrl}
+                      alt={r.title}
+                      className="cms-blog-card-img"
+                    />
+                  </Link>
+
+                  <h3 className="cms-blog-card-title">
+                    <Link {...detailProps}>{r.title}</Link>
+                  </h3>
+
+                  {(r.summary || r.body) && (
+                    <p className="cms-blog-card-summary">
+                      {r.summary ||
+                        (r.body.length > 140
+                          ? `${r.body.slice(0, 140).trim()}...`
+                          : r.body)}
+                    </p>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
+    );
+  }
+  // NEWSLETTERS / ARCHIVED MIDWEEK UPDATES: 3-column grouped by Year
+  if (isNewsletter) {
+    // Group items by year (descending: 2026, 2025, 2024...)
+    const byYear = rows.reduce((acc, r) => {
+      const rawDate = r.publishedDate || r.publishedAt || r.createdAt;
+      const dObj = rawDate ? new Date(rawDate) : null;
+      const year =
+        dObj && !Number.isNaN(dObj.getTime())
+          ? String(dObj.getFullYear())
+          : (r.title || '').match(/\b(20\d{2})\b/)?.[1] || 'Updates';
+
+      if (!acc[year]) acc[year] = { year, cover: '', items: [] };
+      if (!acc[year].cover && r.imageUrl) acc[year].cover = r.imageUrl;
+      acc[year].items.push(r);
+      return acc;
+    }, {});
+
+    const yearGroups = Object.values(byYear).sort((a, b) => b.year.localeCompare(a.year));
+
+    // Sort items inside each year newest-first
+    yearGroups.forEach((g) => {
+      g.items.sort((a, b) => {
+        const da = new Date(a.publishedDate || a.publishedAt || a.createdAt || 0).getTime();
+        const db = new Date(b.publishedDate || b.publishedAt || b.createdAt || 0).getTime();
+        return db - da;
+      });
+    });
+
+    return (
+      <section className="container cms-updates-section">
+        {data.heading && <h2 className="cms-updates-heading">{data.heading}</h2>}
+
+        {error ? (
+          <p role="alert">{error}</p>
+        ) : yearGroups.length === 0 ? (
+          <p className="cms-sermons-empty">
+            {data.emptyMessage || 'No newsletters published.'}
+          </p>
+        ) : (
+          <div className="cms-updates-grid">
+            {yearGroups.map((group) => (
+              <div className="cms-updates-col" key={group.year}>
+                {group.cover && (
+                  <div className="cms-updates-cover">
+                    <Picture url={group.cover} alt={`${group.year} Midweek Updates`} />
+                  </div>
+                )}
+
+                <h3 className="cms-updates-year-title">
+                  {group.year} Midweek Updates
+                </h3>
+
+                <ul className="cms-updates-list">
+                  {group.items.map((item) => {
+                    const rawDate = item.publishedDate || item.publishedAt || item.createdAt;
+                    const dObj = rawDate ? new Date(rawDate) : null;
+                    const label =
+                      dObj && !Number.isNaN(dObj.getTime())
+                        ? dObj.toLocaleDateString('en-US', {
+                            month: 'long',
+                            day: 'numeric',
+                            year: 'numeric',
+                          })
+                        : item.title;
+
+                    return (
+                      <li key={item._id}>
+                        {item.mediaUrl ? (
+                          <a
+                            href={item.mediaUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="cms-updates-link"
+                          >
+                            {label}
+                          </a>
+                        ) : (
+                          <Link
+                            to={`/posts/${item._id}`}
+                            state={
+                              String(item._id).startsWith('inline-post-')
+                                ? { post: item }
+                                : undefined
+                            }
+                            className="cms-updates-link"
+                          >
+                            {label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  // HOME PAGE: Strictly 1 Split-Banner "Current Series / Featured Sermon" row
+  if (!isEvent && isHome) {
+    return (
+      <section className="cms-home-sermons">
+        {error ? (
+          <p role="alert" className="container cms-home-events-status">{error}</p>
+        ) : rows.length === 0 ? null : (
+          rows.slice(0, 1).map((r) => {
+            const rawDate = r.publishedDate || r.publishedAt || r.createdAt;
+            const dObj = rawDate ? new Date(rawDate) : null;
+            const dateStr =
+              dObj && !Number.isNaN(dObj.getTime())
+                ? dObj
+                    .toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })
+                    .toUpperCase()
+                : '';
+
+            const isInline = String(r._id).startsWith('inline-post-');
+            const detailProps = {
+              to: `/posts/${r._id}`,
+              state: isInline ? { post: r } : undefined,
+            };
+
+            return (
+              <div className="cms-featured-sermon-row" key={r._id}>
+                {/* Left Half: Blurred Background + Crisp Foreground Image */}
+                <div className="cms-featured-sermon-left">
+                  {r.imageUrl && (
+                    <div
+                      className="cms-featured-sermon-blur"
+                      style={{ backgroundImage: `url("${r.imageUrl}")` }}
+                    />
+                  )}
+                  <div className="cms-featured-sermon-left-inner">
+                    <div className="cms-current-series-label">
+                      <span className="cms-current-series-line" />
+                      <span>CURRENT SERIES</span>
+                    </div>
+
+                    <Link {...detailProps} className="cms-featured-sermon-card-link">
+                      {r.imageUrl && (
+                        <img
+                          src={r.imageUrl}
+                          alt={r.title}
+                          className="cms-featured-sermon-card-img"
+                        />
+                      )}
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right Half: Dark Panel with Featured Sermon Info */}
+                <Link {...detailProps} className="cms-featured-sermon-right">
+                  <div className="cms-featured-badge-wrap">
+                    <span className="cms-featured-badge-line" />
+                    <span className="cms-featured-badge">FEATURED SERMON</span>
+                    <span className="cms-featured-badge-line" />
+                  </div>
+                  <h2 className="cms-featured-sermon-title">{r.title}</h2>
+                  <p className="cms-featured-sermon-meta">
+                    {[
+                      dateStr && `FROM ${dateStr}`,
+                      r.speakerOrAuthor && r.speakerOrAuthor.toUpperCase(),
+                    ]
+                      .filter(Boolean)
+                      .join(' | ')}
+                  </p>
+                </Link>
+              </div>
+            );
+          })
+        )}
+      </section>
+    );
+  }
+
+  // Filter values for the active filter tab
+  const filteredRows = rows.filter((r) => {
+    if (filterKey === 'ALL' || !filterValue) return true;
+    const val = filterValue.toLowerCase();
+    if (filterKey === 'SERIES') return (r.series || '').toLowerCase() === val;
+    if (filterKey === 'TOPIC') return (r.topic || '').toLowerCase() === val;
+    if (filterKey === 'SCRIPTURE') return (r.scripture || '').toLowerCase() === val;
+    if (filterKey === 'PREACHER') return (r.speakerOrAuthor || '').toLowerCase() === val;
+    if (filterKey === 'CATEGORY') return (r.category || '').toLowerCase() === val;
+    return true;
+  });
+
+  const filterOptions =
+    filterKey === 'ALL'
+      ? []
+      : [
+          ...new Set(
+            rows
+              .map((r) => {
+                if (filterKey === 'SERIES') return r.series;
+                if (filterKey === 'TOPIC') return r.topic;
+                if (filterKey === 'SCRIPTURE') return r.scripture;
+                if (filterKey === 'PREACHER') return r.speakerOrAuthor;
+                if (filterKey === 'CATEGORY') return r.category;
+                return '';
+              })
+              .filter(Boolean)
+          ),
+        ].sort();
 
   return (
-    <section className="container cms-public-section">
-      {data.heading && <h2>{data.heading}</h2>}
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : rows.length === 0 ? (
-        <p>{data.emptyMessage}</p>
-      ) : (
-        <div className="cms-public-cards cms-public-cards--auto">
-          {rows.map((r) => (
-            <article className="card" key={r._id}>
-              <Picture url={r.imageUrl || data.fallbackImage} alt={r.title} />
-              <h3>{r.title}</h3>
-              <p>{r.speakerOrAuthor}</p>
-              <p>{(r.description || r.summary || r.body || '').slice(0, 180)}</p>
-              <SafeLink className="btn btn-primary" url={'/posts/' + r._id}>
-                {data.buttonLabel}
-              </SafeLink>
-            </article>
+    <section className="container cms-sermons-section">
+      {data.heading && <h2 className="cms-sermons-heading">{data.heading}</h2>}
+
+      {/* Filter Bar */}
+     {isSermon && (
+        <div className="cms-sermons-filters">
+        <button
+          type="button"
+          className={`cms-filter-btn ${filterKey === 'ALL' ? 'is-active' : ''}`}
+          onClick={() => {
+            setFilterKey('ALL');
+            setFilterValue('');
+          }}
+        >
+          ALL SERMONS
+        </button>
+
+        <span className="cms-filter-label">Filter by:</span>
+
+        <div className="cms-filter-group">
+          {['SERIES', 'TOPIC', 'SCRIPTURE', 'PREACHER', 'CATEGORY'].map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`cms-filter-tab ${filterKey === key ? 'is-active' : ''}`}
+              onClick={() => {
+                setFilterKey(key);
+                setFilterValue('');
+              }}
+            >
+              {key}
+            </button>
           ))}
         </div>
+
+        {filterKey !== 'ALL' && filterOptions.length > 0 && (
+          <select
+            className="cms-filter-select"
+            value={filterValue}
+            onChange={(e) => setFilterValue(e.target.value)}
+          >
+            <option value="">All {filterKey.toLowerCase()}</option>
+            {filterOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {opt}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
       )}
+
+      {error ? (
+        <p role="alert">{error}</p>
+      ) : filteredRows.length === 0 ? (
+        <p className="cms-sermons-empty">{data.emptyMessage || 'No sermons published.'}</p>
+      ) : (
+        <div className="cms-sermons-list">
+          {filteredRows.map((r) => {
+            const rawDate = r.publishedDate || r.publishedAt || r.createdAt;
+            const dateStr = rawDate
+              ? new Date(rawDate).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })
+              : '';
+
+            const isInline = String(r._id).startsWith('inline-post-');
+            const rowContent = (
+              <>
+                {r.imageUrl && (
+                  <div className="cms-sermon-thumb">
+                    <Picture url={r.imageUrl} alt={r.title} />
+                  </div>
+                )}
+
+                <div className="cms-sermon-info">
+                  <h3 className="cms-sermon-title">{r.title}</h3>
+                  <p className="cms-sermon-meta">
+                    {[
+                      dateStr,
+                      r.speakerOrAuthor && `Preacher: ${r.speakerOrAuthor}`,
+                      r.scripture && `Scripture: ${r.scripture}`,
+                      r.series && `Series: ${r.series}`,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+              </>
+            );
+
+            return isInline ? (
+              <Link
+                to={`/posts/${r._id}`}
+                state={{ post: r }}
+                className="cms-sermon-row"
+                key={r._id}
+              >
+                {rowContent}
+              </Link>
+            ) : (
+              <Link to={`/posts/${r._id}`} className="cms-sermon-row" key={r._id}>
+                {rowContent}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Pagination */}
       {total > data.limit && (
-        <div className="cms-toolbar">
-          <button disabled={page === 1} onClick={() => setPage((x) => x - 1)}>
-            Previous
-          </button>
-          <span>Page {page}</span>
+        <div className="cms-sermons-pagination">
           <button
+            type="button"
+            disabled={page === 1}
+            onClick={() => setPage((x) => x - 1)}
+          >
+            PREV
+          </button>
+          {Array.from({ length: Math.ceil(total / data.limit) }, (_, i) => i + 1).map((num) => (
+            <button
+              key={num}
+              type="button"
+              className={page === num ? 'is-active' : ''}
+              onClick={() => setPage(num)}
+            >
+              {num}
+            </button>
+          ))}
+          <button
+            type="button"
             disabled={page * data.limit >= total}
             onClick={() => setPage((x) => x + 1)}
           >
-            Next
+            NEXT
           </button>
         </div>
       )}
@@ -435,6 +874,69 @@ function Section({ s, isHome = false }) {
         </section>
       );
 
+    case 'TEAM':
+      return (
+        <section className="container cms-public-section cms-team-section">
+          {d.heading && <h2 className="cms-team-heading">{d.heading}</h2>}
+          <div className={`cms-team-grid cms-public-cards--cols-${d.columns || 3}`}>
+            {d.items?.map((c, i) => {
+              const targetUrl =
+                c.url || (c.fullBio || c.body ? `/team/${toSlug(c.title)}` : '');
+
+              return (
+                <article className="cms-team-card" key={i}>
+                  <div className="cms-team-avatar-wrap">
+                    <Picture
+                      url={c.imageUrl}
+                      alt={c.imageAlt || c.title}
+                      className="cms-team-avatar"
+                    />
+                  </div>
+                  <h3 className="cms-team-name">{c.title}</h3>
+                  {c.role && <p className="cms-team-role">{c.role}</p>}
+                  {targetUrl && (
+                    <SafeLink className="btn cms-team-btn" url={targetUrl}>
+                      {c.buttonLabel || 'Read More'}
+                    </SafeLink>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      );
+
+    case 'MINISTRIES':
+      return (
+        <section className="container cms-public-section">
+          {d.heading && <h2>{d.heading}</h2>}
+          <div className={`cms-public-cards cms-public-cards--cols-${d.columns || 3}`}>
+            {d.items?.map((m, i) => (
+              <article className="card" key={i}>
+                <Picture url={m.imageUrl} alt={m.imageAlt || m.title} />
+                <h3>{m.title}</h3>
+                {m.leader && (
+                  <p className="cms-card-meta">
+                    <strong>Leader:</strong> {m.leader}
+                  </p>
+                )}
+                {m.schedule && (
+                  <p className="cms-card-meta">
+                    <strong>When:</strong> {m.schedule}
+                  </p>
+                )}
+                <p className="cms-prose">{m.body}</p>
+                {m.url && (
+                  <SafeLink className="btn btn-primary" url={m.url}>
+                    {m.buttonLabel || 'Learn More'}
+                  </SafeLink>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      );
+
     case 'LINKS':
       return (
         <section className="container cms-public-section">
@@ -454,7 +956,6 @@ function Section({ s, isHome = false }) {
         <section className="container cms-public-section cms-two-col">
           {d.heading && <h2 className="cms-two-col-heading">{d.heading}</h2>}
           <div className="cms-two-col-grid">
-            {/* Left Column */}
             <div className="cms-two-col-item">
               {d.leftHeading && (
                 <h3 className="cms-two-col-subheading">{d.leftHeading}</h3>
@@ -475,7 +976,6 @@ function Section({ s, isHome = false }) {
               )}
             </div>
 
-            {/* Right Column */}
             <div className="cms-two-col-item">
               {d.rightHeading && (
                 <h3 className="cms-two-col-subheading">{d.rightHeading}</h3>
@@ -496,6 +996,98 @@ function Section({ s, isHome = false }) {
               )}
             </div>
           </div>
+        </section>
+      );
+
+    case 'HIRING':
+      return (
+        <section className="cms-hiring-page">
+          <div className="container cms-hiring-intro-grid">
+            <div className="cms-hiring-intro-text">
+              {d.introHeading && (
+                <h2 className="cms-hiring-intro-heading">{d.introHeading}</h2>
+              )}
+              {d.introBody && (
+                <div className="cms-prose">
+                  <RichText text={d.introBody} />
+                </div>
+              )}
+              {d.jobButtons?.length > 0 && (
+                <div className="cms-hiring-buttons">
+                  {d.jobButtons.map((btn, idx) => (
+                    <SafeLink
+                      key={idx}
+                      url={btn.url}
+                      className="btn cms-hiring-job-btn"
+                    >
+                      {btn.label}
+                    </SafeLink>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {d.introImageUrl && (
+              <div className="cms-hiring-intro-media">
+                <Picture
+                  url={d.introImageUrl}
+                  alt={d.introImageAlt || d.introHeading}
+                  className="cms-hiring-intro-img"
+                />
+              </div>
+            )}
+          </div>
+
+          {(d.benefitsHeading || d.benefitGroups?.length > 0) && (
+            <div className="cms-hiring-band">
+              <div className="container cms-hiring-inner">
+                {d.benefitsHeading && (
+                  <h2 className="cms-hiring-center-heading">{d.benefitsHeading}</h2>
+                )}
+                {(d.benefitGroups || []).map((group, gIdx) => (
+                  <div className="cms-hiring-benefit-group" key={gIdx}>
+                    {group.groupTitle && (
+                      <h3 className="cms-hiring-group-title">{group.groupTitle}</h3>
+                    )}
+                    {group.items?.length > 0 && (
+                      <ul className="cms-two-col-list cms-hiring-bullets">
+                        {group.items.map((item, iIdx) => (
+                          <li key={iIdx}>
+                            <RichText text={item.text} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(d.compensationHeading || d.compensationBody) && (
+            <div className="cms-hiring-band">
+              <div className="container cms-hiring-inner">
+                {d.compensationHeading && (
+                  <h2 className="cms-hiring-center-heading">{d.compensationHeading}</h2>
+                )}
+                {d.compensationBody && (
+                  <div className="cms-prose cms-hiring-compensation-text">
+                    <RichText text={d.compensationBody} />
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {d.contactNote && (
+            <div className="cms-hiring-band">
+              <div className="container cms-hiring-inner cms-hiring-contact">
+                <div className="cms-prose">
+                  <RichText text={d.contactNote} />
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       );
 
@@ -541,6 +1133,45 @@ function Section({ s, isHome = false }) {
         </section>
       );
 
+      case 'VIDEO': {
+      const embedUrl = getEmbedUrl(d.videoUrl);
+      const isDirectVideo =
+        d.videoUrl && /^(\/[^/]|https:\/\/)/i.test(d.videoUrl) && !embedUrl;
+
+      return (
+        <section className={`container cms-public-section cms-video-section ${alignClass}`}>
+          {d.heading && <h2 className="cms-video-heading">{d.heading}</h2>}
+
+          {embedUrl ? (
+            <div className="cms-video-frame-wrap">
+              <iframe
+                src={embedUrl}
+                title={d.heading || 'Video'}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="cms-video-iframe"
+              />
+            </div>
+          ) : isDirectVideo ? (
+            <div className="cms-video-player-wrap">
+              <video
+                src={d.videoUrl}
+                poster={d.posterUrl || undefined}
+                controls
+                autoPlay={Boolean(d.autoplay)}
+                muted={Boolean(d.autoplay)}
+                loop={Boolean(d.loop)}
+                playsInline
+                className="cms-video-player"
+              />
+            </div>
+          ) : null}
+
+          {d.caption && <p className="cms-video-caption">{d.caption}</p>}
+        </section>
+      );
+    }
+
     case 'CONTACT':
       return (
         <section className="container cms-public-section">
@@ -556,7 +1187,13 @@ function Section({ s, isHome = false }) {
 
     case 'EVENTS':
     case 'POSTS':
-      return <Feed data={d} type={s.type} />;
+      return <Feed data={d} type={s.type} isHome={isHome} />;
+
+    case 'BLOGS':
+      return <Feed data={{ ...d, category: 'BLOG' }} type="POSTS" isHome={false} />;
+
+    case 'NEWSLETTERS':
+      return <Feed data={{ ...d, category: 'NEWSLETTER' }} type="POSTS" isHome={false} />;
 
     case 'CALENDAR':
       return <EventCalendar data={d} />;

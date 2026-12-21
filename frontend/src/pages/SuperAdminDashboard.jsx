@@ -2,16 +2,40 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import DashboardLayout from '../layouts/DashboardLayout';
 import ImageUpload from '../components/ImageUpload';
-import {PageTree,CmsOverview,PageEditor,SiteEditor,MediaLibrary,message} from '../cms/CmsWorkspace';
+import {
+  PageTree,
+  CmsOverview,
+  PageEditor,
+  SiteEditor,
+  MediaLibrary,
+  message,
+} from '../cms/CmsWorkspace';
 import PostManager from '../cms/PostManager';
-import {Integrations,SubmissionManager} from '../cms/Operations';
-
-
+import { Integrations, SubmissionManager } from '../cms/Operations';
+import { showSuccess, showError, confirmAction } from '../utils/alerts';
 
 export default function SuperAdminDashboard() {
-  const [activeTab, setActiveTab] = useState('cms:overview');const [unsaved,setUnsaved]=useState(false);const selectTab=tab=>{if(tab!==activeTab&&unsaved&&!confirm('Discard unsaved CMS edits?'))return;setUnsaved(false);setActiveTab(tab);};
-  const [schema,setSchema]=useState(null);const [cmsPages,setCmsPages]=useState([]);const [cmsError,setCmsError]=useState('');const [events, setEvents] = useState([]);
+  const [activeTab, setActiveTab] = useState('cms:overview');
+  const [unsaved, setUnsaved] = useState(false);
 
+  const selectTab = async (tab) => {
+    if (tab !== activeTab && unsaved) {
+      const ok = await confirmAction({
+        title: 'Discard unsaved edits?',
+        text: 'You have unsaved CMS changes that will be lost.',
+        confirmButtonText: 'Discard & switch',
+        isDanger: true,
+      });
+      if (!ok) return;
+    }
+    setUnsaved(false);
+    setActiveTab(tab);
+  };
+
+  const [schema, setSchema] = useState(null);
+  const [cmsPages, setCmsPages] = useState([]);
+  const [cmsError, setCmsError] = useState('');
+  const [events, setEvents] = useState([]);
   const [users, setUsers] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [logs, setLogs] = useState([]);
@@ -46,15 +70,28 @@ export default function SuperAdminDashboard() {
 
   const adminModules = [
     { key: 'events', label: 'Manage Events' },
-    { key: 'cms:integrations',label:'External Integrations' },
-    { key: 'cms:submissions',label:'Private Submission Inbox' },
+    { key: 'cms:integrations', label: 'External Integrations' },
+    { key: 'cms:submissions', label: 'Private Submission Inbox' },
     { key: 'users', label: 'User & Permission Manager' },
     { key: 'departments', label: 'Departments' },
     { key: 'logs', label: 'Audit Logs' },
   ];
 
-const refreshCms=async()=>{try{const [s,p]=await Promise.all([axios.get('/api/cms/schema'),axios.get('/api/cms/pages')]);setSchema(s.data);setCmsPages(p.data);setCmsError('')}catch(e){setCmsError(message(e))}};
-const loadAll = async () => {
+  const refreshCms = async () => {
+    try {
+      const [s, p] = await Promise.all([
+        axios.get('/api/cms/schema'),
+        axios.get('/api/cms/pages'),
+      ]);
+      setSchema(s.data);
+      setCmsPages(p.data);
+      setCmsError('');
+    } catch (e) {
+      setCmsError(message(e));
+    }
+  };
+
+  const loadAll = async () => {
     try {
       const [eRes, uRes, dRes, lRes] = await Promise.all([
         axios.get('/api/church/events').catch(() => ({ data: [] })),
@@ -63,7 +100,6 @@ const loadAll = async () => {
         axios.get('/api/admin/audit-logs').catch(() => ({ data: [] })),
       ]);
       setEvents(eRes.data);
-
       setUsers(uRes.data);
       setDepartments(dRes.data);
       setLogs(lRes.data);
@@ -73,7 +109,8 @@ const loadAll = async () => {
   };
 
   useEffect(() => {
-    loadAll();refreshCms();
+    loadAll();
+    refreshCms();
   }, []);
 
   // === EVENT CRUD ===
@@ -97,14 +134,20 @@ const loadAll = async () => {
   const handleSaveEvent = async (e) => {
     e.preventDefault();
     try {
-    if (editingEventId) {
-      await axios.put(`/api/church/events/${editingEventId}`, eventForm);
-    } else {
-      await axios.post('/api/church/events', eventForm);
+      if (editingEventId) {
+        await axios.put(`/api/church/events/${editingEventId}`, eventForm);
+        await showSuccess('Event Updated', 'Your event changes have been saved.');
+      } else {
+        await axios.post('/api/church/events', eventForm);
+        await showSuccess('Event Added', 'Your new church event has been created.');
+      }
+      resetEventForm();
+      loadAll();
+    } catch (e) {
+      const msg = message(e);
+      setCmsError(msg);
+      showError('Save Failed', msg);
     }
-    resetEventForm();
-    loadAll();
-    } catch(e) {setCmsError(message(e));}
   };
 
   const startEditEvent = (ev) => {
@@ -126,58 +169,123 @@ const loadAll = async () => {
   };
 
   const togglePublishEvent = async (ev) => {
-    await axios.put(`/api/church/events/${ev._id}`, { isPublished: !ev.isPublished });
-    loadAll();
+    try {
+      const next = !ev.isPublished;
+      await axios.put(`/api/church/events/${ev._id}`, { isPublished: next });
+      await showSuccess(
+        next ? 'Event Published!' : 'Event Unpublished',
+        next ? `"${ev.title}" is now live.` : `"${ev.title}" moved to draft.`
+      );
+      loadAll();
+    } catch (e) {
+      showError('Update Failed', message(e));
+    }
   };
 
   const handleDeleteEvent = async (id) => {
-    if (!confirm('Delete this event permanently?')) return;
-    await axios.delete(`/api/church/events/${id}`);
-    loadAll();
+    const ok = await confirmAction({
+      title: 'Delete this event?',
+      text: 'This event will be deleted permanently.',
+      confirmButtonText: 'Yes, delete',
+      isDanger: true,
+    });
+    if (!ok) return;
+    try {
+      await axios.delete(`/api/church/events/${id}`);
+      await showSuccess('Deleted', 'The event has been removed.');
+      loadAll();
+    } catch (e) {
+      showError('Delete Failed', message(e));
+    }
   };
 
   // === USER CRUD ===
   const handleCreateUser = async (e) => {
     e.preventDefault();
     try {
-    const permArray = userForm.permissions
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    await axios.post('/api/admin/users', {
-      ...userForm,
-      permissions: userForm.role === 'SUPER_ADMIN' ? ['*'] : permArray,
-      assignedModules: userForm.role === 'SUPER_ADMIN' ? ['*'] : ['pages', 'dashboard', 'profile'],
-    });
-    setUserForm({
-      fullName: '',
-      email: '',
-      phone: '',
-      password: '',
-      role: 'MEMBER',
-      department: '',
-      permissions: 'pages.view, pages.edit',
-      isActive: true,
-    });
-    loadAll();
-    } catch(e) {setCmsError(message(e));}
+      const permArray = userForm.permissions
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      await axios.post('/api/admin/users', {
+        ...userForm,
+        permissions: userForm.role === 'SUPER_ADMIN' ? ['*'] : permArray,
+        assignedModules:
+          userForm.role === 'SUPER_ADMIN' ? ['*'] : ['pages', 'dashboard', 'profile'],
+      });
+      setUserForm({
+        fullName: '',
+        email: '',
+        phone: '',
+        password: '',
+        role: 'MEMBER',
+        department: '',
+        permissions: 'pages.view, pages.edit',
+        isActive: true,
+      });
+      await showSuccess('User Created', 'The new account is ready.');
+      loadAll();
+    } catch (e) {
+      const msg = message(e);
+      setCmsError(msg);
+      showError('Create User Failed', msg);
+    }
   };
 
   const toggleUserStatus = async (u) => {
-    await axios.put(`/api/admin/users/${u._id}`, { isActive: !u.isActive });
-    loadAll();
+    try {
+      const next = !u.isActive;
+      await axios.put(`/api/admin/users/${u._id}`, { isActive: next });
+      await showSuccess(
+        next ? 'User Activated' : 'User Deactivated',
+        `${u.fullName} is now ${next ? 'active' : 'disabled'}.`
+      );
+      loadAll();
+    } catch (e) {
+      showError('Update Failed', message(e));
+    }
   };
 
   return (
-    <DashboardLayout roleTitle="SUPER ADMIN" modules={adminModules} activeTab={activeTab} setActiveTab={selectTab} navContent={<PageTree schema={schema} pages={cmsPages} active={activeTab} onSelect={selectTab}/>}>
-      {cmsError&&<p role="alert">{cmsError}</p>}
-      {activeTab==='cms:overview'&&<CmsOverview schema={schema} pages={cmsPages} refresh={refreshCms} onSelect={selectTab}/>}
-      {activeTab.startsWith('cms:page:')&&<PageEditor key={activeTab} id={activeTab.split(':')[2]} schema={schema} refresh={refreshCms} onSelect={selectTab} onDirty={setUnsaved}/>}
-      {activeTab==='cms:site'&&<SiteEditor schema={schema} onDirty={setUnsaved}/>}
-      {activeTab==='cms:media'&&<MediaLibrary/>}
-      {activeTab==='cms:posts'&&<PostManager/>}
-      {activeTab==='cms:integrations'&&<Integrations/>}
-      {activeTab==='cms:submissions'&&<SubmissionManager/>}
+    <DashboardLayout
+      roleTitle="SUPER ADMIN"
+      modules={adminModules}
+      activeTab={activeTab}
+      setActiveTab={selectTab}
+      navContent={
+        <PageTree
+          schema={schema}
+          pages={cmsPages}
+          active={activeTab}
+          onSelect={selectTab}
+        />
+      }
+    >
+      {cmsError && <p role="alert">{cmsError}</p>}
+      {activeTab === 'cms:overview' && (
+        <CmsOverview
+          schema={schema}
+          pages={cmsPages}
+          refresh={refreshCms}
+          onSelect={selectTab}
+        />
+      )}
+      {activeTab.startsWith('cms:page:') && (
+        <PageEditor
+          key={activeTab}
+          id={activeTab.split(':')[2]}
+          schema={schema}
+          refresh={refreshCms}
+          onSelect={selectTab}
+          onDirty={setUnsaved}
+        />
+      )}
+      {activeTab === 'cms:site' && <SiteEditor schema={schema} onDirty={setUnsaved} />}
+      {activeTab === 'cms:media' && <MediaLibrary />}
+      {activeTab === 'cms:posts' && <PostManager />}
+      {activeTab === 'cms:integrations' && <Integrations />}
+      {activeTab === 'cms:submissions' && <SubmissionManager />}
+
       {/* TAB 1: CHURCH EVENTS MANAGER */}
       {activeTab === 'events' && (
         <div>
@@ -253,10 +361,10 @@ const loadAll = async () => {
               </div>
 
               <ImageUpload
-  label="Event Image (Choose from Device)"
-  value={eventForm.imageUrl}
-  onChange={(url) => setEventForm({ ...eventForm, imageUrl: url })}
-/>
+                label="Event Image (Choose from Device)"
+                value={eventForm.imageUrl}
+                onChange={(url) => setEventForm({ ...eventForm, imageUrl: url })}
+              />
 
               <div className="form-group">
                 <label>Full Description *</label>
@@ -339,19 +447,40 @@ const loadAll = async () => {
               <div className="grid-2">
                 <div className="form-group">
                   <label>Full Name</label>
-                  <input className="form-control" required value={userForm.fullName} onChange={(e) => setUserForm({ ...userForm, fullName: e.target.value })} />
+                  <input
+                    className="form-control"
+                    required
+                    value={userForm.fullName}
+                    onChange={(e) => setUserForm({ ...userForm, fullName: e.target.value })}
+                  />
                 </div>
                 <div className="form-group">
                   <label>Email</label>
-                  <input className="form-control" type="email" required value={userForm.email} onChange={(e) => setUserForm({ ...userForm, email: e.target.value })} />
+                  <input
+                    className="form-control"
+                    type="email"
+                    required
+                    value={userForm.email}
+                    onChange={(e) => setUserForm({ ...userForm, email: e.target.value })}
+                  />
                 </div>
                 <div className="form-group">
                   <label>Password</label>
-                  <input className="form-control" type="password" required value={userForm.password} onChange={(e) => setUserForm({ ...userForm, password: e.target.value })} />
+                  <input
+                    className="form-control"
+                    type="password"
+                    required
+                    value={userForm.password}
+                    onChange={(e) => setUserForm({ ...userForm, password: e.target.value })}
+                  />
                 </div>
                 <div className="form-group">
                   <label>Role</label>
-                  <select className="form-control" value={userForm.role} onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}>
+                  <select
+                    className="form-control"
+                    value={userForm.role}
+                    onChange={(e) => setUserForm({ ...userForm, role: e.target.value })}
+                  >
                     <option value="MEMBER">MEMBER</option>
                     <option value="CHURCH_STAFF">CHURCH_STAFF</option>
                     <option value="PRESCHOOL_STAFF">PRESCHOOL_STAFF</option>
@@ -360,9 +489,23 @@ const loadAll = async () => {
                 </div>
               </div>
               <div className="form-group">
-                <label>Department</label><select className="form-control" value={userForm.department} onChange={e=>setUserForm({...userForm,department:e.target.value})}><option value="">None</option>{departments.map(d=><option key={d._id} value={d._id}>{d.name}</option>)}</select>
+                <label>Department</label>
+                <select
+                  className="form-control"
+                  value={userForm.department}
+                  onChange={(e) => setUserForm({ ...userForm, department: e.target.value })}
+                >
+                  <option value="">None</option>
+                  {departments.map((d) => (
+                    <option key={d._id} value={d._id}>{d.name}</option>
+                  ))}
+                </select>
                 <label>Permissions (comma-separated, e.g. pages.view, pages.edit, pages.delete)</label>
-                <input className="form-control" value={userForm.permissions} onChange={(e) => setUserForm({ ...userForm, permissions: e.target.value })} />
+                <input
+                  className="form-control"
+                  value={userForm.permissions}
+                  onChange={(e) => setUserForm({ ...userForm, permissions: e.target.value })}
+                />
               </div>
               <button type="submit" className="btn btn-primary">Create User</button>
             </form>
@@ -371,7 +514,9 @@ const loadAll = async () => {
           <div className="card">
             <h3>All Users ({users.length})</h3>
             <table className="table">
-              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr></thead>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Action</th></tr>
+              </thead>
               <tbody>
                 {users.map((u) => (
                   <tr key={u._id}>
@@ -399,7 +544,9 @@ const loadAll = async () => {
           <table className="table">
             <thead><tr><th>Name</th><th>Code</th><th>Description</th></tr></thead>
             <tbody>
-              {departments.map((d) => <tr key={d._id}><td>{d.name}</td><td>{d.code}</td><td>{d.description}</td></tr>)}
+              {departments.map((d) => (
+                <tr key={d._id}><td>{d.name}</td><td>{d.code}</td><td>{d.description}</td></tr>
+              ))}
             </tbody>
           </table>
         </div>
