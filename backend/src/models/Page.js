@@ -20,7 +20,7 @@ const pageSchema = new mongoose.Schema(
     sections: {type:[mongoose.Schema.Types.Mixed],default:undefined},
     menuLabel:String,menuOrder:{type:Number,default:0},parentSlug:String,showInMenu:{type:Boolean,default:true},seoTitle:String,seoDescription:String,externalUrl:String,
     cmsManaged:{type:Boolean,default:false},cmsDraft:{type:mongoose.Schema.Types.Mixed,select:false},cmsHistory:{type:[mongoose.Schema.Types.Mixed],select:false,default:[]},cmsVersion:{type:Number,default:0}, // Optional banner image / video / PDF link
-    isPublished: { type: Boolean, default: false },
+    isPublished: { type: Boolean, default: true },
     membersOnly: { type: Boolean, default: false },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     updatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },

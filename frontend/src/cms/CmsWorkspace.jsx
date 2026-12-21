@@ -81,12 +81,14 @@ export function PageTree({ schema, pages, active, onSelect }) {
       >
         Header, navigation &amp; footer
       </button>
+      {/* Hidden: managed directly inside Pages
       <button
         className={"dash-link " + (active === "cms:posts" ? "active" : "")}
         onClick={() => onSelect("cms:posts")}
       >
         Sermons, blogs &amp; newsletters
       </button>
+      */}
       <button
         className={"dash-link " + (active === "cms:media" ? "active" : "")}
         onClick={() => onSelect("cms:media")}
