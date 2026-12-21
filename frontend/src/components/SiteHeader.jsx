@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
-import { useAuth } from '../context/AuthContext';
 import { useSite } from '../cms/useSite';
 import { SafeLink } from '../cms/SectionRenderer';
 
 export default function SiteHeader() {
   const site = useSite();
   const [pages, setPages] = useState([]);
-  const [search, setSearch] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [open, setOpen] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
   const headerRef = useRef(null);
 
@@ -52,22 +47,6 @@ export default function SiteHeader() {
     );
   }, [site]);
 
-  const dashboard = user
-    ? {
-        SUPER_ADMIN: '/admin',
-        CHURCH_STAFF: '/church-staff',
-        PRESCHOOL_STAFF: '/preschool-staff',
-      }[user.role] || '/member'
-    : '/login';
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    if (!search.trim()) return;
-    setSearchOpen(false);
-    setMobileOpen(false);
-    navigate('/search?q=' + encodeURIComponent(search.trim()));
-  };
-
   if (!site) {
     return (
       <header className="site-header" ref={headerRef}>
@@ -76,8 +55,8 @@ export default function SiteHeader() {
             SJLC
           </Link>
           <div className="header-actions">
-            <Link to={dashboard} className="btn-pill-crimson">
-              Portal Login
+            <Link to="/contact" className="btn-pill-crimson">
+              Contact Us
             </Link>
           </div>
         </div>
@@ -151,8 +130,21 @@ export default function SiteHeader() {
                         children.map((p) => (
                           <span
                             key={p._id}
-                            style={{ paddingLeft: p.parentSlug ? 14 : 0 }}
+                            style={{
+                              paddingLeft: p.parentSlug ? 14 : 0,
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 6,
+                            }}
                           >
+                            {p.parentSlug && (
+                              <span
+                                className="cms-subpage-arrow"
+                                aria-hidden="true"
+                              >
+                                ↳
+                              </span>
+                            )}
                             <SafeLink url={p.externalUrl || '/page/' + p.slug}>
                               {p.menuLabel || p.title}
                             </SafeLink>
@@ -172,32 +164,8 @@ export default function SiteHeader() {
         </nav>
 
         <div className="header-actions">
-          {site.showSearch && (
-            <button
-              type="button"
-              className="header-search-toggle"
-              aria-label="Toggle search"
-              aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((v) => !v)}
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-            </button>
-          )}
-
-          <Link to={dashboard} className="btn-pill-crimson header-portal-btn">
-            {user ? site.dashboardLabel : site.loginLabel}
+          <Link to="/contact" className="btn-pill-crimson header-portal-btn">
+            Contact Us
           </Link>
 
           <button
@@ -211,23 +179,6 @@ export default function SiteHeader() {
           </button>
         </div>
       </div>
-
-      {site.showSearch && searchOpen && (
-        <div className="header-search-bar">
-          <form className="cms-search-inline" onSubmit={handleSearch}>
-            <input
-              value={search}
-              aria-label="Search website"
-              placeholder={site.searchPlaceholder || 'Search...'}
-              onChange={(e) => setSearch(e.target.value)}
-              autoFocus
-            />
-            <button type="submit" className="btn btn-primary">
-              {site.searchButtonLabel || 'Search'}
-            </button>
-          </form>
-        </div>
-      )}
 
       {mobileOpen && (
         <div className="mobile-drawer">
@@ -268,8 +219,22 @@ export default function SiteHeader() {
                           key={p._id}
                           url={p.externalUrl || '/page/' + p.slug}
                           className="mobile-subnav-link"
+                          style={{
+                            paddingLeft: p.parentSlug ? 24 : undefined,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 6,
+                          }}
                         >
-                          {p.menuLabel || p.title}
+                          {p.parentSlug && (
+                            <span
+                              className="cms-subpage-arrow"
+                              aria-hidden="true"
+                            >
+                              ↳
+                            </span>
+                          )}
+                          <span>{p.menuLabel || p.title}</span>
                         </SafeLink>
                       ))}
                     </div>
@@ -279,23 +244,9 @@ export default function SiteHeader() {
             })}
           </ul>
 
-          {site.showSearch && (
-            <form className="cms-search-inline mobile-search-form" onSubmit={handleSearch}>
-              <input
-                value={search}
-                aria-label="Search website"
-                placeholder={site.searchPlaceholder || 'Search...'}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              <button type="submit" className="btn btn-primary">
-                {site.searchButtonLabel || 'Search'}
-              </button>
-            </form>
-          )}
-
           <div className="mobile-drawer-footer">
-            <Link to={dashboard} className="btn-pill-crimson">
-              {user ? site.dashboardLabel : site.loginLabel}
+            <Link to="/contact" className="btn-pill-crimson">
+              Contact Us
             </Link>
           </div>
         </div>

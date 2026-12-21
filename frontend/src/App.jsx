@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Home from './pages/Home';
 import DynamicPage from './pages/DynamicPage';
 import Login from './pages/Login';
+import ContactPage from './pages/ContactPage';
 import SuperAdminDashboard from './pages/SuperAdminDashboard';
 import ChurchStaffDashboard from './pages/ChurchStaffDashboard';
 import PreschoolStaffDashboard from './pages/PreschoolStaffDashboard';
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/events" element={<ChurchEventsPage />} />
           <Route path="/events/:id" element={<EventDetailPage />} />
           <Route path="/search" element={<SearchPage />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/login" element={<Login />} />
 
           <Route
@@ -55,7 +57,6 @@ export default function App() {
           />
 
           <Route path="*" element={<Navigate to="/" replace />} />
-          <Route path="/posts/:id" element={<PostDetail />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

@@ -1255,7 +1255,7 @@ a {
 }
 .cms-public-section img {
   max-width: 100%;
-  height: auto;
+  
 }
 .cms-prose {
   white-space: pre-wrap;
@@ -1566,7 +1566,7 @@ line-height: 1.8;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 8px 18px;
+  gap: 8px 8px;
   max-width: 1180px;
   margin: 0 auto;
 }
@@ -1641,7 +1641,8 @@ line-height: 1.8;
   border-radius: 4px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
   min-width: 210px;
-  padding: 8px 0;
+  padding: 6px 0 !important;
+  min-width: 240px;
   z-index: 1001;
 }
 
@@ -2187,43 +2188,76 @@ line-height: 1.8;
 
 /* Full-width dark-red divider bands */
 .cms-hiring-band {
-  border-top: 8px solid #7a1818;
-  padding: 44px 20px;
+  border-top: 8px solid var(--color-crimson, #7a1818);
+  padding: 52px 20px;
 }
 
 .cms-hiring-inner {
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
 .cms-hiring-center-heading {
   text-align: center;
-  font-size: 1.35rem;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 1.4rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #222222;
-  margin: 0 0 32px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  margin: 0 0 34px;
 }
 
 .cms-hiring-benefit-group {
-  margin-bottom: 32px;
+  margin-bottom: 34px;
 }
 
 .cms-hiring-group-title {
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: #222222;
-  margin: 0 0 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 16px;
 }
 
 .cms-hiring-bullets {
-  padding-left: 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.06rem;
+  line-height: 1.85;
+  color: #222222;
+  padding-left: 26px;
+  margin: 0;
+}
+
+.cms-hiring-bullets li {
+  margin-bottom: 8px;
+}
+
+.cms-hiring-bullets li::marker {
+  color: var(--color-crimson, #7a1818);
 }
 
 .cms-hiring-compensation-text,
 .cms-hiring-contact {
-  line-height: 1.75;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.06rem;
+  line-height: 1.85;
   color: #222222;
+}
+
+@media (max-width: 640px) {
+  .cms-hiring-band {
+    padding: 36px 16px;
+  }
+  .cms-hiring-group-title {
+    font-size: 1.04rem;
+  }
+  .cms-hiring-bullets,
+  .cms-hiring-compensation-text,
+  .cms-hiring-contact {
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2415,74 +2449,108 @@ line-height: 1.8;
 }
 
 /* ===== Sermons Listing Page ===== */
+/* === SERMONS LISTING PAGE (MATCHING ORIGINAL DESIGN) === */
 .cms-sermons-section {
-  max-width: 960px;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 24px 20px 60px;
+  padding: 40px 20px 72px;
 }
 
+/* Hide the extra heading above filters if still rendered */
+.cms-sermons-section > h2 {
+  display: none;
+}
+
+/* Filter Bar */
 .cms-sermons-filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 28px;
+  gap: 18px 28px;
+  margin-bottom: 38px;
 }
 
 .cms-filter-label {
-  font-size: 0.85rem;
-  color: #555;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #222222;
 }
 
-.cms-filter-btn,
-.cms-filter-tab {
+.cms-filter-btn {
   background: #ffffff;
-  border: 1px solid #d1d5db;
-  padding: 6px 14px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  padding: 13px 26px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
   cursor: pointer;
-  color: #222;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.cms-filter-group {
-  display: flex;
-  border: 1px solid #d1d5db;
-}
-
-.cms-filter-group .cms-filter-tab {
-  border: none;
-  border-right: 1px solid #d1d5db;
-}
-
-.cms-filter-group .cms-filter-tab:last-child {
-  border-right: none;
-}
-
-.cms-filter-btn.is-active,
-.cms-filter-tab.is-active {
+.cms-filter-btn:hover,
+.cms-filter-btn.is-active {
   background: #111111;
   color: #ffffff;
   border-color: #111111;
 }
 
+.cms-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #333333;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.cms-filter-tab {
+  background: #ffffff;
+  border: none;
+  border-right: 1px solid #333333;
+  padding: 13px 22px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cms-filter-tab:last-child {
+  border-right: none;
+}
+
+.cms-filter-tab:hover,
+.cms-filter-tab.is-active {
+  background: #111111;
+  color: #ffffff;
+}
+
+/* Sermons List Card */
 .cms-sermons-list {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #dcd7d0;
   border-radius: 4px;
+  overflow: hidden;
 }
 
 .cms-sermon-row {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 18px 22px;
-  border-bottom: 1px solid #e5e7eb;
+  gap: 26px;
+  padding: 20px 26px;
+  border-bottom: 1px solid #e5e0d8;
   text-decoration: none;
   color: inherit;
-  transition: background 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .cms-sermon-row:last-child {
@@ -2490,15 +2558,16 @@ line-height: 1.8;
 }
 
 .cms-sermon-row:hover {
-  background: #f9fafb;
+  background-color: #faf8f5;
 }
 
 .cms-sermon-thumb {
-  width: 112px;
-  height: 70px;
+  width: 150px;
+  height: 92px;
   flex-shrink: 0;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 4px;
+  background: #f0ece6;
 }
 
 .cms-sermon-thumb img {
@@ -2509,37 +2578,44 @@ line-height: 1.8;
 }
 
 .cms-sermon-title {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px;
+  line-height: 1.25;
 }
 
 .cms-sermon-meta {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.94rem;
+  color: #333333;
   margin: 0;
-  font-size: 0.82rem;
-  color: #6b7280;
+  line-height: 1.5;
 }
 
-.cms-sermons-pagination {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 28px;
+/* Highlight Preacher, Scripture & Series values in crimson */
+.cms-sermon-meta-val,
+.cms-sermon-meta a,
+.cms-sermon-meta span {
+  color: var(--color-crimson, #7a1818);
 }
 
-.cms-sermons-pagination button {
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  padding: 6px 12px;
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-
-.cms-sermons-pagination button.is-active {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
+@media (max-width: 720px) {
+  .cms-sermon-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+  }
+  .cms-sermon-thumb {
+    width: 100%;
+    height: 180px;
+  }
+  .cms-filter-tab {
+    padding: 10px 14px;
+    font-size: 0.72rem;
+  }
 }
 
 /* ===== Sermon Detail Page ===== */
@@ -3065,4 +3141,1065 @@ line-height: 1.8;
   color: #4a4a4a;
   font-size: 0.96rem;
   line-height: 1.6;
+}
+
+/* === FOOTER DEVELOPER CREDIT (SEPARATE LINE) === */
+.sjlc-footer-dev-credit {
+  font-size: 0.82rem;
+  color: #555555;
+  margin: 6px 0 0;
+}
+
+/* === CONTACT PAGE (PREMIUM SPLIT DESIGN + ANIMATIONS) === */
+@keyframes contactFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes contactSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.contact-page {
+  background: linear-gradient(180deg, #f6f2ed 0%, #ffffff 55%);
+  padding-bottom: 84px;
+}
+
+.contact-hero {
+  padding: 68px 0 42px;
+  text-align: center;
+}
+
+.contact-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7a1818;
+  margin-bottom: 12px;
+}
+
+.contact-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 2.95rem);
+  font-weight: 400;
+  color: #1a1a1a;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.contact-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4f4b47;
+  margin: 0;
+}
+
+/* Staggered Entrance Animations */
+.contact-anim-1 {
+  animation: contactFadeUp 0.55s ease-out both;
+}
+.contact-anim-2 {
+  animation: contactFadeUp 0.65s 0.08s ease-out both;
+}
+.contact-anim-3 {
+  animation: contactFadeUp 0.7s 0.16s ease-out both;
+}
+.contact-anim-4 {
+  animation: contactFadeUp 0.75s 0.24s ease-out both;
+}
+
+/* Split Card */
+.contact-split-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contact-split-card {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.92fr) 1.25fr;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(26, 20, 16, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Left Visual Panel */
+.contact-info-panel {
+  position: relative;
+  color: #ffffff;
+  padding: 46px 38px;
+  overflow: hidden;
+  background: #2b1111;
+}
+
+.contact-info-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/hero-church.jpg"),
+    url("/images/advent_christmas-2026.png");
+  background-size: cover;
+  background-position: center;
+  animation: contactKenBurns 22s ease-in-out infinite alternate;
+}
+
+.contact-info-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(64, 15, 15, 0.92) 0%,
+    rgba(28, 12, 12, 0.9) 100%
+  );
+}
+
+.contact-info-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contact-info-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.contact-info-lead {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0 0 32px;
+}
+
+.contact-info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.contact-info-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #f3d7a3;
+}
+
+.contact-info-list strong {
+  display: block;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f3d7a3;
+  margin-bottom: 3px;
+}
+
+.contact-info-list p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.contact-info-list a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.contact-info-list a:hover {
+  border-bottom-color: #f3d7a3;
+}
+
+.contact-info-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 32px 0 20px;
+}
+
+.contact-info-note {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  margin: auto 0 0;
+}
+
+/* Right Form Panel */
+.contact-form-panel {
+  padding: 46px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contact-form-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: #1a1a1a;
+  margin: 0 0 6px;
+}
+
+.contact-form-header p {
+  font-size: 0.9rem;
+  color: #6b6560;
+  margin: 0 0 28px;
+}
+
+.req {
+  color: #7a1818;
+}
+
+.contact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.contact-field-full {
+  margin-top: 20px;
+}
+
+.contact-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2c2825;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.96rem;
+  font-family: inherit;
+  color: #1a1a1a;
+  background: #faf8f5;
+  border: 1.5px solid #e2dbd2;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  background: #ffffff;
+  border-color: #7a1818;
+  box-shadow: 0 0 0 4px rgba(122, 24, 24, 0.1);
+}
+
+.contact-field textarea {
+  resize: vertical;
+  min-height: 128px;
+}
+
+.btn-contact-submit {
+  margin-top: 26px;
+  width: 100%;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 8px;
+  background: #7a1818;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn-contact-submit:hover:not(:disabled) {
+  background: #5f1111;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(122, 24, 24, 0.25);
+}
+
+.btn-contact-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.contact-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: contactSpin 0.7s linear infinite;
+}
+
+.contact-alert-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #611a15;
+  border: 1px solid #f5c2c0;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+}
+
+/* Success State */
+.contact-success-box {
+  text-align: center;
+  padding: 28px 16px;
+  animation: contactFadeUp 0.5s ease-out both;
+}
+
+.contact-success-check {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #edf7ed;
+  color: #2e7d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-success-box h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  margin: 0 0 10px;
+  color: #1a1a1a;
+}
+
+.contact-success-box p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #4f4b47;
+  max-width: 420px;
+  margin: 0 auto 26px;
+}
+
+.btn-contact-outline {
+  padding: 11px 22px;
+  border-radius: 8px;
+  border: 1.5px solid #7a1818;
+  background: transparent;
+  color: #7a1818;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-contact-outline:hover {
+  background: #7a1818;
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .contact-split-card {
+    grid-template-columns: 1fr;
+  }
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 34px 26px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-hero {
+    padding: 46px 16px 30px;
+  }
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* === FOOTER CONTACT ROW & ADMIN LOGIN PILL BUTTON === */
+.sjlc-footer-contact {
+  font-size: 0.85rem;
+  color: #222222;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sjlc-footer-admin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  border: 1.5px solid #7a1818;
+  background-color: transparent;
+  color: #7a1818;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  line-height: 1.2;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.sjlc-footer-admin-pill:hover {
+  background-color: #7a1818;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(122, 24, 24, 0.22);
+}
+
+.sjlc-footer-admin-pill:active {
+  transform: translateY(0);
+}
+
+/* === ADMIN SUBMISSION INBOX TABLE DESIGN === */
+.sub-manager {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.sub-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sub-header h1 {
+  margin: 0 0 4px;
+}
+
+.sub-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b6560;
+}
+
+.sub-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #333333;
+}
+
+.sub-notice {
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #edf7ed;
+  color: #1e4620;
+  border: 1px solid #c8e6c9;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.sub-table-card,
+.sub-detail-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #e5e0d8;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+}
+
+.sub-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sub-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.sub-table thead th {
+  background: #f7f4f0;
+  color: #4a4540;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e0d8;
+  white-space: nowrap;
+}
+
+.sub-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0ece6;
+  color: #1f1f1f;
+  vertical-align: middle;
+}
+
+.sub-table tbody tr:hover {
+  background: #faf8f5;
+}
+
+.sub-table tbody tr.sub-row-active {
+  background: #fdf6f6;
+}
+
+.sub-cell-name {
+  font-weight: 600;
+  color: #161616;
+  white-space: nowrap;
+}
+
+.sub-cell-date {
+  font-size: 0.84rem;
+  color: #666666;
+  white-space: nowrap;
+}
+
+.sub-link {
+  color: #7a1818;
+  text-decoration: none;
+}
+
+.sub-link:hover {
+  text-decoration: underline;
+}
+
+.sub-empty {
+  text-align: center;
+  padding: 36px 16px !important;
+  color: #777777;
+}
+
+/* Status Pills */
+.sub-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sub-badge--new {
+  background: #fdecea;
+  color: #8c1d18;
+}
+
+.sub-badge--reviewed {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.sub-badge--waitlist {
+  background: #fff8e1;
+  color: #8a5a00;
+}
+
+.sub-badge--archived {
+  background: #f0f0f0;
+  color: #555555;
+}
+
+.sub-btn-sm {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
+.sub-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #faf8f5;
+  border-top: 1px solid #e5e0d8;
+}
+
+.sub-page-info {
+  font-size: 0.88rem;
+  color: #555555;
+}
+
+/* Detail Card Table */
+.sub-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  background: #f7f4f0;
+  border-bottom: 1px solid #e5e0d8;
+}
+
+.sub-detail-header h3 {
+  margin: 0 0 2px;
+}
+
+.sub-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+.sub-detail-table th {
+  width: 190px;
+  padding: 13px 24px;
+  background: #fcfbfa;
+  color: #524d48;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #f0ece6;
+  border-right: 1px solid #f0ece6;
+}
+
+.sub-detail-table td {
+  padding: 13px 24px;
+  color: #1a1a1a;
+  border-bottom: 1px solid #f0ece6;
+}
+
+.sub-message-cell {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* Status & Notes Footer */
+.sub-actions-panel {
+  padding: 20px 24px;
+  background: #faf8f5;
+}
+
+.sub-actions-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.sub-actions-footer {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .sub-actions-grid {
+    grid-template-columns: 1fr;
+  }
+  .sub-detail-table th {
+    width: 120px;
+    padding: 12px 14px;
+  }
+  .sub-detail-table td {
+    padding: 12px 14px;
+  }
+}
+
+/* === COLLAPSIBLE CMS PANELS (DOWN ARROW AT RIGHT CORNER) === */
+.cms-panel > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-weight: 600;
+  padding: 2px 0;
+}
+
+.cms-panel > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cms-panel > summary::after {
+  content: "▾";
+  font-size: 1.05rem;
+  color: #7a1818;
+  margin-left: auto;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cms-panel[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.cms-panel[open] > summary {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ece7e0;
+}
+
+/* === SUB-PAGE ARROW INDICATOR (SIDEBAR & HEADER) === */
+.cms-tree-children .dash-link {
+  justify-content: flex-start !important;
+  text-align: left;
+  gap: 8px;
+}
+
+.cms-subpage-arrow {
+  color: #7a1818;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.cms-tree .cms-subpage-arrow {
+  color: #e0b26a;
+}
+/* ===== FULL RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1120px) {
+  .cms-site-nav {
+    gap: 12px;
+  }
+  .nav-trigger {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+  .cms-home-events-grid,
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .site-nav-wrap,
+  .header-portal-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-drawer {
+    display: block;
+    border-top: 1px solid var(--color-border);
+    background: #ffffff;
+    padding: 12px 20px 20px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mobile-nav-list {
+    list-style: none;
+  }
+
+  .mobile-nav-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 4px;
+    background: none;
+    border: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-text);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .mobile-subnav {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 10px 14px;
+    gap: 6px;
+  }
+
+  .mobile-subnav-link {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    padding: 4px 0;
+  }
+
+  .contact-split-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-feature-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-feature-tile {
+    min-height: 340px;
+  }
+
+  .cms-feature-tile-reveal {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .worship-card {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .dash-layout {
+    display: block;
+  }
+  .dash-sidebar {
+    position: static;
+    max-height: none;
+    width: 100%;
+  }
+  .dash-main {
+    padding: 16px;
+  }
+  .cms-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header .header-inner {
+    padding: 10px 16px;
+    min-height: 68px;
+  }
+  .brand-logo {
+    height: 44px;
+  }
+  .hero-wrapper,
+  .cms-feature-strip-wrap {
+    padding: 12px 16px 24px;
+  }
+  .cms-home-events {
+    padding: 36px 16px;
+  }
+  .cms-home-events-grid,
+  .featured-grid,
+  .contact-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 28px 20px;
+  }
+  .sjlc-footer-social-row {
+    gap: 28px;
+  }
+  .sjlc-footer-brand-row {
+    gap: 14px;
+  }
+}
+
+/* === VIDEO CAPTION (EDITORIAL SERIF STYLE) === */
+.cms-video-caption {
+  max-width: 960px;
+  margin: 28px auto 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: #1a1a1a;
+  white-space: pre-line; /* Preserves paragraph breaks you enter in the CMS */
+}
+
+.cms-video-caption p {
+  margin: 0 0 22px;
+}
+
+.cms-video-caption a {
+  color: var(--color-crimson, #7a1818);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cms-video-caption a:hover {
+  color: var(--color-crimson-dark, #5e1111);
+}
+
+.cms-video-caption strong {
+  font-weight: 700;
+  color: #111111;
+}
+
+@media (max-width: 640px) {
+  .cms-video-caption {
+    font-size: 1.02rem;
+    line-height: 1.75;
+    padding: 0 4px;
+  }
+}
+
+/* Hide the Sermons filter bar */
+.cms-sermons-filters {
+  display: none !important;
+}
+
+/* === LINKS SECTION (CLEAN SIDE-BY-SIDE CCB STYLE) === */
+.cms-links-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px 24px;
+}
+
+.cms-links-heading {
+  display: none; /* Remove this line if you want "Resources" to show */
+}
+
+.cms-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 24px 64px;
+  margin: 20px 0 12px;
+}
+
+.cms-link-item {
+  text-align: center;
+}
+
+.cms-link-action {
+  display: inline-block;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-crimson, #7a1818);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.cms-link-action:hover {
+  color: var(--color-crimson-dark, #5e1111);
+  opacity: 0.85;
+}
+
+.cms-link-desc {
+  margin-top: 6px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  color: #4b5563;
+}
+
+/* Make the paragraph below crisp normal serif (not italic) */
+.cms-prose {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #1f1f1f;
+}
+
+@media (max-width: 640px) {
+  .cms-links-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+/* === CURRICULUM / TEXT SECTION (OPEN CIRCLE BULLETS & LINKS) === */
+.cms-text-heading {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #111111;
+  margin: 0 0 22px;
+}
+
+.cms-prose p {
+  margin: 0 0 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  color: #1a1a1a;
+}
+
+.cms-prose-list {
+  list-style-type: circle;
+  padding-left: 34px;
+  margin: 8px 0 26px;
+}
+
+.cms-prose-list li {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: #1a1a1a;
+  margin-bottom: 18px;
+}
+
+.cms-inline-link {
+  color: var(--color-crimson, #7a1818);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.cms-inline-link:hover {
+  color: var(--color-crimson-dark, #5e1111);
 }

@@ -791,7 +791,43 @@ function Section({ s, isHome = false }) {
         </section>
       );
 
-    case 'TEXT':
+   case 'TEXT': {
+      const blocks = String(d.body || '')
+        .split(/\n{2,}/)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      return (
+        <section className={`container cms-public-section ${alignClass}`}>
+          {d.heading && <h2 className="cms-text-heading">{d.heading}</h2>}
+          <div className="cms-prose">
+            {blocks.map((block, i) => {
+              const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+              const isBulletList = lines.every((l) => /^[-*•]\s+/.test(l));
+
+              if (isBulletList) {
+                return (
+                  <ul className="cms-prose-list" key={i}>
+                    {lines.map((l, j) => (
+                      <li key={j}>
+                        <RichText text={l.replace(/^[-*•]\s+/, '')} />
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+
+              return (
+                <p key={i}>
+                  <RichText text={block} />
+                </p>
+              );
+            })}
+          </div>
+          <Buttons items={d.buttons} />
+        </section>
+      );
+    } case 'TEXT':
       return (
         <section className={`container cms-public-section ${alignClass}`}>
           {d.heading && <h2>{d.heading}</h2>}
@@ -937,17 +973,23 @@ function Section({ s, isHome = false }) {
         </section>
       );
 
-    case 'LINKS':
+   case 'LINKS':
       return (
-        <section className="container cms-public-section">
-          <h2>{d.heading}</h2>
-          <p className="cms-prose">{d.body}</p>
-          {d.items?.map((l, i) => (
-            <div className="card" key={i}>
-              <SafeLink url={l.url}>{l.label}</SafeLink>
-              <p>{l.description}</p>
-            </div>
-          ))}
+        <section className="container cms-public-section cms-links-section">
+          {d.heading && <h2 className="cms-links-heading">{d.heading}</h2>}
+          {d.body && <p className="cms-prose">{d.body}</p>}
+          <div className="cms-links-row">
+            {d.items?.map((l, i) => (
+              <div className="cms-link-item" key={i}>
+                <SafeLink url={l.url} className="cms-link-action">
+                  {l.label}
+                </SafeLink>
+                {l.description && (
+                  <p className="cms-link-desc">{l.description}</p>
+                )}
+              </div>
+            ))}
+          </div>
         </section>
       );
 

@@ -62,10 +62,20 @@ export function PageTree({ schema, pages, active, onSelect }) {
                         "dash-link " +
                         (active === "cms:page:" + p._id ? "active" : "")
                       }
-                      style={{ paddingLeft: p.draftParent ? 22 : 10 }}
+                      style={{
+                        paddingLeft: p.draftParent ? 22 : 10,
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 6,
+                      }}
                       onClick={() => onSelect("cms:page:" + p._id)}
                     >
-                      {p.draftTitle}
+                      {p.draftParent && (
+                        <span className="cms-subpage-arrow" aria-hidden="true">
+                          ↳
+                        </span>
+                      )}
+                      <span>{p.draftTitle}</span>
                       {!p.isPublished && <small>Draft</small>}
                     </button>
                   ))}
@@ -373,7 +383,7 @@ export function PageEditor({ id, schema, refresh, onSelect, onDirty }) {
         </div>
       ) : (
         <>
-          <details open className="card cms-panel">
+          <details className="card cms-panel">
             <summary>Page details &amp; navigation</summary>
             <Fields
               fields={schema.pageFields}
@@ -388,7 +398,7 @@ export function PageEditor({ id, schema, refresh, onSelect, onDirty }) {
           </div>
 
           {draft.sections.map((s, i) => (
-            <details key={s.id} className="card cms-panel" open>
+            <details key={s.id} className="card cms-panel">
               <summary>
                 {i + 1}. {s.label}{" "}
                 <small>{s.enabled ? "Visible" : "Hidden"}</small>

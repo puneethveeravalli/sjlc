@@ -69,9 +69,9 @@ export default function SuperAdminDashboard() {
   });
 
   const adminModules = [
-   // { key: 'events', label: 'Manage Events' },
+    // { key: 'events', label: 'Manage Events' },
     { key: 'cms:integrations', label: 'External Integrations' },
-    { key: 'cms:submissions', label: 'Private Submission Inbox' },
+    { key: 'cms:submissions', label: 'Contact & Form Messages' },
     { key: 'users', label: 'User & Permission Manager' },
     { key: 'departments', label: 'Departments' },
     { key: 'logs', label: 'Audit Logs' },

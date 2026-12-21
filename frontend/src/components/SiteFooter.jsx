@@ -5,14 +5,14 @@ export default function SiteFooter({ settings = {} }) {
   const address = settings.address || '5952 Franconia Road, Alexandria, VA 22310';
   const phone = settings.phone || '(703) 971-2210';
   const email = settings.email || 'office@sjlc.com';
-  const logoUrl = settings.logoUrl || 'public/images/sjlc-wordmark.png';
+  const logoUrl = settings.logoUrl || '/images/sjlc-wordmark.png';
 
   return (
     <footer className="sjlc-footer">
       {/* Top Band: Social & Live Icons */}
       <div className="sjlc-footer-social-band">
         <div className="container sjlc-footer-social-row">
-          {/* Live Stream (overlapping rings icon - 58px) */}
+          {/* Live Stream (58px) */}
           <a
             href={settings.liveUrl || 'https://www.sjlc.com/live'}
             target="_blank"
@@ -82,7 +82,7 @@ export default function SiteFooter({ settings = {} }) {
         </div>
       </div>
 
-      {/* Bottom Band: Logo with Horizontal Lines + Address & Copyright */}
+      {/* Bottom Band: Logo with Horizontal Lines + Address, Admin Login & Credit */}
       <div className="sjlc-footer-bottom-band">
         <div className="container sjlc-footer-bottom-inner">
           <div className="sjlc-footer-brand-row">
@@ -98,21 +98,45 @@ export default function SiteFooter({ settings = {} }) {
           </div>
 
           <p className="sjlc-footer-contact">
-            {address}, {phone},{' '}
-            <a href={`mailto:${email}`} className="sjlc-footer-contact-link">
-              {email}
-            </a>
+            <span>
+              {address}, {phone},{' '}
+              <a href={`mailto:${email}`} className="sjlc-footer-contact-link">
+                {email}
+              </a>
+            </span>
+
+            <Link to="/login" className="sjlc-footer-admin-pill">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Admin Login
+            </Link>
           </p>
 
-          <p className="sjlc-footer-copy">
-            © {year} St. John&apos;s Lutheran Church. Powered by{' '}
+         <p className="sjlc-footer-copy">
+            © {year} St. John&apos;s Lutheran Church.
+          </p>
+
+          <p className="sjlc-footer-dev-credit">
+            Website developed and managed by{' '}
             <a
-              href="https://www.churchplantmedia.com"
+              href="https://nuhvin.com/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="sjlc-footer-accent-link"
             >
-              Church Plant Media
+              Nuhvin Global Services Pvt. Ltd.
             </a>
           </p>
         </div>
