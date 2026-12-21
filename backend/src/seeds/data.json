@@ -7,7 +7,7 @@
       "createdAt": "2026-12-17T15:10:12.951Z",
       "isActive": true,
       "name": "Church Department",
-      "updatedAt": "2026-12-21T04:39:52.903Z"
+      "updatedAt": "2026-12-21T09:54:19.291Z"
     },
     {
       "_id": "6b23fb55db8445a7f2a23fb8",
@@ -16,7 +16,7 @@
       "createdAt": "2026-12-17T15:10:12.999Z",
       "isActive": true,
       "name": "Preschool Department",
-      "updatedAt": "2026-12-21T04:39:52.939Z"
+      "updatedAt": "2026-12-21T09:54:19.313Z"
     },
     {
       "_id": "6b23fb55db8445a7f2a23fb9",
@@ -25,7 +25,7 @@
       "createdAt": "2026-12-17T15:10:13.013Z",
       "isActive": true,
       "name": "Administration",
-      "updatedAt": "2026-12-21T04:39:52.947Z"
+      "updatedAt": "2026-12-21T09:54:19.317Z"
     }
   ],
   "pages": [
@@ -308,8 +308,8 @@
       "slug": "pastors-welcome",
       "sectionGroup": "PLAN_YOUR_VISIT",
       "departmentCode": "church",
-      "content": "ABC\nTesting 1\nsjdhfldnvkjdsbfhdbvlkjdafihrgjdbvdnvkjdbgjkhvdbjdvnlkdjvksjfhvkfvbsjdnvlfksjv",
-      "mediaUrl": "/uploads/sjlc-3bc4a412-f072-47df-b043-8ee30e8d2856.png",
+      "content": "Pastor's Welcome\nWelcome to St. John's! Located at 5952 Franconia Road, Alexandria Virginia, we are known as the \"Church of the Three Crosses\" because of the three large crosses on our front lawn which serve as a landmark in the community. These three crosses also serve as our church's logo. We gather around the cross of Jesus whenever we come together for worship, Bible study, prayer, fellowship, and service to others in his name. I invite you to gather with us, and discover the gifts Jesus wants to give you: peace which the world cannot give, true and lasting joy, strength to meet life's challenges, forgiveness of sins, life and salvation.  \n\nOur congregation is made up of people from many different places and backgrounds. The one thing which unites us is the cross of Jesus because it was on the cross that Jesus gave his life for you, for me, and for the whole world. We now see ourselves and others through the cross of Jesus, striving to love one another as Jesus loves us.  Read more about our congregational mission and vision to find out who we are. There is a place for you at St. John's. I encourage you to visit us in person. Here is a quick read about what to expect when you visit. \n\nMay the Lord Jesus bless and keep you.\n\nRev. John S. Meehan\nPastor",
+      "mediaUrl": "/uploads/sjlc-5121bccd-0314-4e85-b15a-bd85cc09cced.png",
       "sections": [
         {
           "id": "90d4dc0f-c747-4264-93eb-99e0a913bfe0",
@@ -317,25 +317,29 @@
           "label": "Hero banner",
           "enabled": true,
           "data": {
-            "heading": "ABC",
+            "heading": "Pastor's Welcome",
             "subtitle": "",
-            "imageUrl": "/uploads/sjlc-3bc4a412-f072-47df-b043-8ee30e8d2856.png",
+            "imageUrl": "/uploads/sjlc-5121bccd-0314-4e85-b15a-bd85cc09cced.png",
             "imageAlt": "",
-            "height": 320,
+            "url": "",
+            "height": 500,
             "alignment": "center",
             "buttons": []
           }
         },
         {
-          "id": "b520010c-6043-4a51-a372-054f00d3217e",
-          "type": "TEXT",
-          "label": "Text content",
+          "id": "2019ceaa-c648-4056-8c02-fa784809087d",
+          "type": "VIDEO",
+          "label": "Video",
           "enabled": true,
           "data": {
-            "heading": "Testing 1",
-            "body": "sjdhfldnvkjdsbfhdbvlkjdafihrgjdbvdnvkjdbgjkhvdbjdvnlkdjvksjfhvkfvbsjdnvlfksjv",
+            "heading": "",
+            "videoUrl": "https://youtu.be/eOVwiVQIJzU",
+            "posterUrl": "",
+            "caption": "Welcome to St. John's! Located at 5952 Franconia Road, Alexandria Virginia, we are known as the \"Church of the Three Crosses\" because of the three large crosses on our front lawn which serve as a landmark in the community. These three crosses also serve as our church's logo. We gather around the cross of Jesus whenever we come together for worship, Bible study, prayer, fellowship, and service to others in his name. I invite you to gather with us, and discover the gifts Jesus wants to give you: peace which the world cannot give, true and lasting joy, strength to meet life's challenges, forgiveness of sins, life and salvation.  \n\nOur congregation is made up of people from many different places and backgrounds. The one thing which unites us is the cross of Jesus because it was on the cross that Jesus gave his life for you, for me, and for the whole world. We now see ourselves and others through the cross of Jesus, striving to love one another as Jesus loves us.  Read more about our congregational mission and vision to find out who we are. There is a place for you at St. John's. I encourage you to visit us in person. Here is a quick read about what to expect when you visit. \n\nMay the Lord Jesus bless and keep you.\n\nRev. John S. Meehan\nPastor",
             "alignment": "left",
-            "buttons": []
+            "autoplay": false,
+            "loop": false
           }
         }
       ],
@@ -367,37 +371,41 @@
             "label": "Hero banner",
             "enabled": true,
             "data": {
-              "heading": "ABC",
+              "heading": "Pastor's Welcome",
               "subtitle": "",
-              "imageUrl": "/uploads/sjlc-3bc4a412-f072-47df-b043-8ee30e8d2856.png",
+              "imageUrl": "/uploads/sjlc-5121bccd-0314-4e85-b15a-bd85cc09cced.png",
               "imageAlt": "",
-              "height": 320,
+              "url": "",
+              "height": 500,
               "alignment": "center",
               "buttons": []
             }
           },
           {
-            "id": "b520010c-6043-4a51-a372-054f00d3217e",
-            "type": "TEXT",
-            "label": "Text content",
+            "id": "2019ceaa-c648-4056-8c02-fa784809087d",
+            "type": "VIDEO",
+            "label": "Video",
             "enabled": true,
             "data": {
-              "heading": "Testing 1",
-              "body": "sjdhfldnvkjdsbfhdbvlkjdafihrgjdbvdnvkjdbgjkhvdbjdvnlkdjvksjfhvkfvbsjdnvlfksjv",
+              "heading": "",
+              "videoUrl": "https://youtu.be/eOVwiVQIJzU",
+              "posterUrl": "",
+              "caption": "Welcome to St. John's! Located at 5952 Franconia Road, Alexandria Virginia, we are known as the \"Church of the Three Crosses\" because of the three large crosses on our front lawn which serve as a landmark in the community. These three crosses also serve as our church's logo. We gather around the cross of Jesus whenever we come together for worship, Bible study, prayer, fellowship, and service to others in his name. I invite you to gather with us, and discover the gifts Jesus wants to give you: peace which the world cannot give, true and lasting joy, strength to meet life's challenges, forgiveness of sins, life and salvation.  \n\nOur congregation is made up of people from many different places and backgrounds. The one thing which unites us is the cross of Jesus because it was on the cross that Jesus gave his life for you, for me, and for the whole world. We now see ourselves and others through the cross of Jesus, striving to love one another as Jesus loves us.  Read more about our congregational mission and vision to find out who we are. There is a place for you at St. John's. I encourage you to visit us in person. Here is a quick read about what to expect when you visit. \n\nMay the Lord Jesus bless and keep you.\n\nRev. John S. Meehan\nPastor",
               "alignment": "left",
-              "buttons": []
+              "autoplay": false,
+              "loop": false
             }
           }
         ]
       },
-      "cmsVersion": 4,
+      "cmsVersion": 8,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.479Z",
-      "updatedAt": "2026-12-17T15:15:52.885Z",
-      "__v": 3
+      "updatedAt": "2026-12-21T05:22:38.290Z",
+      "__v": 7
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b094",
@@ -4689,7 +4697,7 @@
           "enabled": true,
           "data": {
             "heading": "Teach English to Our Immigrant Neighbors!",
-            "videoUrl": "/uploads/sjlc-3db51194-59c0-4a50-94af-aee1c1aeace7.mp4",
+            "videoUrl": "https://vimeo.com/1103232920?fl=pl&fe=sh",
             "posterUrl": "",
             "caption": "More than 135 adult English language learners, including many Afghan refugees, registered for our fall 2026 classes sponsored by St. John's Lutheran Church in Alexandria, Va.\n\nOur students represent 34 countries including Afghanistan (14%), El Salvador (9%), Ethiopia (7%), Morocco (6%), Guatemala (5%) and Vietnam (5%). Others come from Columbia, Pakistan, Turkey, Ukraine and elsewhere. They speak 17 different primary languages.\n\nAbout 40 percent of our students speak Spanish as their first language. Others speak Dari, Pashto, Amharic, Arabic, Korean, Thai, Vietnamese or Urdu. Some speak two or three languages before they learn English! They want to learn English to improve their job options and integrate into American society. \n\nWe offer classes at five skill levels, ranging from introductory to advanced. We offer both online and in-person classes. For times and dates, visit www.sjlc.com/esl\n\nStudents pay $40 to cover the cost of books.\n\nOur volunteers include members of numerous area churches and many other caring individuals in the community. The Franconia Area Churches Cooperative for ESL began in 2001 with just two classes at St. John's Lutheran Church, 5952 Franconia Rd., Alexandria, Va. We currently have 12 classes -- six in the morning and six at night.\n\nHere's how you can help:",
             "alignment": "left",
@@ -4754,7 +4762,7 @@
             "enabled": true,
             "data": {
               "heading": "Teach English to Our Immigrant Neighbors!",
-              "videoUrl": "/uploads/sjlc-3db51194-59c0-4a50-94af-aee1c1aeace7.mp4",
+              "videoUrl": "https://vimeo.com/1103232920?fl=pl&fe=sh",
               "posterUrl": "",
               "caption": "More than 135 adult English language learners, including many Afghan refugees, registered for our fall 2026 classes sponsored by St. John's Lutheran Church in Alexandria, Va.\n\nOur students represent 34 countries including Afghanistan (14%), El Salvador (9%), Ethiopia (7%), Morocco (6%), Guatemala (5%) and Vietnam (5%). Others come from Columbia, Pakistan, Turkey, Ukraine and elsewhere. They speak 17 different primary languages.\n\nAbout 40 percent of our students speak Spanish as their first language. Others speak Dari, Pashto, Amharic, Arabic, Korean, Thai, Vietnamese or Urdu. Some speak two or three languages before they learn English! They want to learn English to improve their job options and integrate into American society. \n\nWe offer classes at five skill levels, ranging from introductory to advanced. We offer both online and in-person classes. For times and dates, visit www.sjlc.com/esl\n\nStudents pay $40 to cover the cost of books.\n\nOur volunteers include members of numerous area churches and many other caring individuals in the community. The Franconia Area Churches Cooperative for ESL began in 2001 with just two classes at St. John's Lutheran Church, 5952 Franconia Rd., Alexandria, Va. We currently have 12 classes -- six in the morning and six at night.\n\nHere's how you can help:",
               "alignment": "left",
@@ -4764,14 +4772,14 @@
           }
         ]
       },
-      "cmsVersion": 6,
+      "cmsVersion": 8,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.621Z",
-      "updatedAt": "2026-12-20T15:59:40.921Z",
-      "__v": 5
+      "updatedAt": "2026-12-21T08:43:28.462Z",
+      "__v": 7
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0e8",
@@ -4863,14 +4871,14 @@
           }
         ]
       },
-      "cmsVersion": 2,
+      "cmsVersion": 4,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.625Z",
-      "updatedAt": "2026-12-20T15:59:55.182Z",
-      "__v": 1
+      "updatedAt": "2026-12-21T09:13:06.146Z",
+      "__v": 3
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0eb",
@@ -4878,8 +4886,8 @@
       "slug": "curriculum",
       "sectionGroup": "SCHOOL_ECEC",
       "departmentCode": "preschool",
-      "content": "Curriculum\nCurriculum",
-      "mediaUrl": "",
+      "content": "ECEC Curriculum\nThe projected and expected student learning guidelines for the ECEC\nIntroduction\nSt. John’s Lutheran Church established its Early Childhood Education Center (ECEC) in 1983. With support from the congregation, and surrounding community, the ECEC has flourished. The ECEC balances traditional educational methodologies with new and innovative ways to teach children between 2 and 5 years of age.\n\nWe use the Creative Curriculum program which was first introduced to schools in 1978. Through the years, many changes have been made. We are currently using the sixth edition. The curriculum is based on five fundamental principles. These principles are: \n\nPositive interactions and relationships with adults provide a critical foundation for successful learning. \nSocial-emotional competence is a significant factor in school success. \nConstructive, purposeful play supports essential learning. \nThe physical environment affects the type and quality of learning interactions. \nTeacher-family partnerships promote development and learning. \nUsing a combination of the Developmentally Appropriate Practices theory, the “Little Lambs” developmental religious curriculum, and the “Creative Curriculum”, the ECEC has customized a curriculum for its students.\n\nThis tailored curriculum emphasizes the research conducted by Jean Piaget (Constructivist Theorem) and Leo Vygotsky (Social Learning Theory). The ECEC curriculum is founded upon the understanding that each child has a unique way of learning that occurs mainly through social interaction with others as well as their environment.\n\nDevelopmental areas of focus include:\n\nSocial/Emotional\n\nPhysical (Large and Fine Gross Motor Skills)\n\nLanguage Skills\n\nReadiness Skills\n\nChristian Education\n\nThe ECEC teachers are very familiar with each child’s developmental stages and enable the children to progress through their learning stages in the areas of focus. Daily interactions emphasize the love of Jesus through prayer, service to others, discussions with church leadership, and chapel (devotional) time.\nS.T.E.M\nHere at St. John’s ECEC, we support and encourage early STEM learning. STEM stands for science, technology, engineering, and mathematics and it is important because it can be found in every part of our lives. By exposing students to STEM and giving them opportunities to explore STEM-related concepts, they will develop a passion for it and a greater understanding of the world around them. We hope that by teaching them STEM concepts, children will be able to develop a curiosity that will push them to learn more deeply about all subjects. We also hope that by teaching them STEM concepts early on in life, they will be more prepared once they enter public schools to be at the forefront of their classes. We hope to include as many fun activities throughout the year as possible to really foster a love for STEM subjects.",
+      "mediaUrl": "/uploads/sjlc-d9df212b-f82a-4822-bcbe-178657bab99c.png",
       "sections": [
         {
           "id": "ad518019-ed71-4ca8-ace7-79216c562eb5",
@@ -4887,12 +4895,12 @@
           "label": "Hero banner",
           "enabled": true,
           "data": {
-            "heading": "Curriculum",
-            "subtitle": "",
-            "imageUrl": "",
+            "heading": "ECEC Curriculum",
+            "subtitle": "The projected and expected student learning guidelines for the ECEC",
+            "imageUrl": "/uploads/sjlc-d9df212b-f82a-4822-bcbe-178657bab99c.png",
             "imageAlt": "",
             "url": "",
-            "height": 320,
+            "height": 500,
             "alignment": "center",
             "buttons": []
           }
@@ -4903,21 +4911,22 @@
           "label": "Text content",
           "enabled": true,
           "data": {
-            "heading": "",
-            "body": "",
+            "heading": "Introduction",
+            "body": "St. John’s Lutheran Church established its Early Childhood Education Center (ECEC) in 1983. With support from the congregation, and surrounding community, the ECEC has flourished. The ECEC balances traditional educational methodologies with new and innovative ways to teach children between 2 and 5 years of age.\n\nWe use the Creative Curriculum program which was first introduced to schools in 1978. Through the years, many changes have been made. We are currently using the sixth edition. The curriculum is based on five fundamental principles. These principles are: \n\nPositive interactions and relationships with adults provide a critical foundation for successful learning. \nSocial-emotional competence is a significant factor in school success. \nConstructive, purposeful play supports essential learning. \nThe physical environment affects the type and quality of learning interactions. \nTeacher-family partnerships promote development and learning. \nUsing a combination of the Developmentally Appropriate Practices theory, the “Little Lambs” developmental religious curriculum, and the “Creative Curriculum”, the ECEC has customized a curriculum for its students.\n\nThis tailored curriculum emphasizes the research conducted by Jean Piaget (Constructivist Theorem) and Leo Vygotsky (Social Learning Theory). The ECEC curriculum is founded upon the understanding that each child has a unique way of learning that occurs mainly through social interaction with others as well as their environment.\n\nDevelopmental areas of focus include:\n\nSocial/Emotional\n\nPhysical (Large and Fine Gross Motor Skills)\n\nLanguage Skills\n\nReadiness Skills\n\nChristian Education\n\nThe ECEC teachers are very familiar with each child’s developmental stages and enable the children to progress through their learning stages in the areas of focus. Daily interactions emphasize the love of Jesus through prayer, service to others, discussions with church leadership, and chapel (devotional) time.",
             "alignment": "left",
             "buttons": []
           }
         },
         {
-          "id": "5e055800-ccfe-49f7-bd20-4e04658fd283",
-          "type": "CARDS",
-          "label": "Cards / team / ministries",
+          "id": "cf014ff4-cb70-4bb9-8c29-1a95de86948e",
+          "type": "TEXT",
+          "label": "Text content",
           "enabled": true,
           "data": {
-            "heading": "Curriculum",
-            "columns": 3,
-            "items": []
+            "heading": "S.T.E.M",
+            "body": "Here at St. John’s ECEC, we support and encourage early STEM learning. STEM stands for science, technology, engineering, and mathematics and it is important because it can be found in every part of our lives. By exposing students to STEM and giving them opportunities to explore STEM-related concepts, they will develop a passion for it and a greater understanding of the world around them. We hope that by teaching them STEM concepts, children will be able to develop a curiosity that will push them to learn more deeply about all subjects. We also hope that by teaching them STEM concepts early on in life, they will be more prepared once they enter public schools to be at the forefront of their classes. We hope to include as many fun activities throughout the year as possible to really foster a love for STEM subjects.",
+            "alignment": "left",
+            "buttons": []
           }
         }
       ],
@@ -4985,14 +4994,14 @@
           }
         ]
       },
-      "cmsVersion": 3,
+      "cmsVersion": 5,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.629Z",
-      "updatedAt": "2026-12-20T16:03:36.810Z",
-      "__v": 2
+      "updatedAt": "2026-12-21T04:44:43.072Z",
+      "__v": 4
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0ee",
@@ -5402,14 +5411,14 @@
           }
         ]
       },
-      "cmsVersion": 4,
+      "cmsVersion": 5,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.641Z",
-      "updatedAt": "2026-12-20T16:11:01.772Z",
-      "__v": 3
+      "updatedAt": "2026-12-21T04:45:13.617Z",
+      "__v": 4
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0f7",
@@ -5501,14 +5510,14 @@
           }
         ]
       },
-      "cmsVersion": 4,
+      "cmsVersion": 5,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.646Z",
-      "updatedAt": "2026-12-20T16:12:22.487Z",
-      "__v": 3
+      "updatedAt": "2026-12-21T04:45:32.226Z",
+      "__v": 4
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0fa",
@@ -5516,7 +5525,7 @@
       "slug": "registration-information",
       "sectionGroup": "SCHOOL_ECEC",
       "departmentCode": "preschool",
-      "content": "ECEC Registration Information\nWe are taking waitlist applications for the 2026-2027 school year! However, we do have a couple openings for 3.5-5yr olds!\nSpace is often extremely limited - we recommend that families join our waitlist at least 12 months before you need care. Email your application to Kari Wells at ecec.admin@sjlc.com. We will contact you to pay the $50 application/waitlist fee (fee can be paid online or cash/check can be dropped off). This non-refundable fee is applied toward the registration fee upon acceptance.\nWaitlist Application Form\nprimary\nResources",
+      "content": "ECEC Registration Information\nWe are taking waitlist applications for the 2026-2027 school year! However, we do have a couple openings for 3.5-5yr olds!\nSpace is often extremely limited - we recommend that families join our waitlist at least 12 months before you need care. Email your application to Kari Wells at ecec.admin@sjlc.com. We will contact you to pay the $50 application/waitlist fee (fee can be paid online or cash/check can be dropped off). This non-refundable fee is applied toward the registration fee upon acceptance.\nWaitlist Application Form\nprimary",
       "mediaUrl": "/uploads/sjlc-268855d2-73d5-468d-ad9a-3b7381eac4b6.png",
       "sections": [
         {
@@ -5551,17 +5560,6 @@
                 "style": "primary"
               }
             ]
-          }
-        },
-        {
-          "id": "ee119645-5c9d-4ae1-8e79-81ee5b552f89",
-          "type": "LINKS",
-          "label": "Links / documents / external forms",
-          "enabled": true,
-          "data": {
-            "heading": "Resources",
-            "body": "",
-            "items": []
           }
         }
       ],
@@ -5620,28 +5618,17 @@
                 }
               ]
             }
-          },
-          {
-            "id": "ee119645-5c9d-4ae1-8e79-81ee5b552f89",
-            "type": "LINKS",
-            "label": "Links / documents / external forms",
-            "enabled": true,
-            "data": {
-              "heading": "Resources",
-              "body": "",
-              "items": []
-            }
           }
         ]
       },
-      "cmsVersion": 5,
+      "cmsVersion": 9,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.650Z",
-      "updatedAt": "2026-12-20T16:14:36.535Z",
-      "__v": 4
+      "updatedAt": "2026-12-21T04:48:49.674Z",
+      "__v": 8
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b0fd",
@@ -5769,14 +5756,14 @@
           }
         ]
       },
-      "cmsVersion": 7,
+      "cmsVersion": 8,
       "isPublished": true,
       "membersOnly": false,
       "createdBy": "6b23fb5587ea3f4d4ede5f1a",
       "updatedBy": "6b23fb5587ea3f4d4ede5f1a",
       "createdAt": "2026-12-17T15:10:26.655Z",
-      "updatedAt": "2026-12-20T16:19:15.501Z",
-      "__v": 6
+      "updatedAt": "2026-12-21T04:45:59.376Z",
+      "__v": 7
     },
     {
       "_id": "6b23fb62a2aa3ec26c04b100",
@@ -6278,6 +6265,23 @@
     }
   ],
   "posts": [],
-  "events": [],
+  "events": [
+    {
+      "_id": "6b28b265796590a6f0c10d8f",
+      "title": "St. John's Lutheran Church",
+      "eventDate": "2026-12-05T00:00:00.000Z",
+      "startTime": "4:00PM",
+      "endTime": "5:00PM",
+      "location": "St. John's Lutheran Church",
+      "mapUrl": "https://maps.google.com/?q=5952+Franconia+Road+Alexandria+VA+22310",
+      "imageUrl": "/uploads/sjlc-93bfb97c-f04a-432f-86a0-2091b9375889.png",
+      "description": "ds,mvnl;sdkv s,dnvs;lkdbvn",
+      "departmentCode": "church",
+      "isPublished": true,
+      "createdAt": "2026-12-21T05:00:21.885Z",
+      "updatedAt": "2026-12-21T05:00:21.885Z",
+      "__v": 0
+    }
+  ],
   "settings": []
 }
