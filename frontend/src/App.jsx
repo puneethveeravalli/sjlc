@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Home from './pages/Home';
 import DynamicPage from './pages/DynamicPage';
@@ -23,41 +24,71 @@ const RoleGuard = ({ allowedRoles, children }) => {
   return children;
 };
 
+function AppRoutes() {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
+  return (
+    <div key={location.pathname} className="page-transition">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/page/church-events" element={<Navigate to="/events" replace />} />
+        <Route path="/page/:slug" element={<DynamicPage />} />
+        <Route path="/team/:slug" element={<TeamMemberDetail />} />
+        <Route path="/posts/:id" element={<PostDetail />} />
+        <Route path="/events" element={<ChurchEventsPage />} />
+        <Route path="/events/:id" element={<EventDetailPage />} />
+        <Route path="/search" element={<SearchPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/login" element={<Login />} />
+
+        <Route
+          path="/admin"
+          element={
+            <RoleGuard allowedRoles={['SUPER_ADMIN']}>
+              <SuperAdminDashboard />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/church-staff"
+          element={
+            <RoleGuard allowedRoles={['CHURCH_STAFF']}>
+              <ChurchStaffDashboard />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/preschool-staff"
+          element={
+            <RoleGuard allowedRoles={['PRESCHOOL_STAFF']}>
+              <PreschoolStaffDashboard />
+            </RoleGuard>
+          }
+        />
+        <Route
+          path="/member"
+          element={
+            <RoleGuard allowedRoles={['MEMBER']}>
+              <MemberDashboard />
+            </RoleGuard>
+          }
+        />
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/page/church-events" element={<Navigate to="/events" replace />} />
-          <Route path="/page/:slug" element={<DynamicPage />} />
-          <Route path="/team/:slug" element={<TeamMemberDetail />} />
-          <Route path="/posts/:id" element={<PostDetail />} />
-          <Route path="/events" element={<ChurchEventsPage />} />
-          <Route path="/events/:id" element={<EventDetailPage />} />
-          <Route path="/search" element={<SearchPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/login" element={<Login />} />
-
-          <Route
-            path="/admin"
-            element={<RoleGuard allowedRoles={['SUPER_ADMIN']}><SuperAdminDashboard /></RoleGuard>}
-          />
-          <Route
-            path="/church-staff"
-            element={<RoleGuard allowedRoles={['CHURCH_STAFF']}><ChurchStaffDashboard /></RoleGuard>}
-          />
-          <Route
-            path="/preschool-staff"
-            element={<RoleGuard allowedRoles={['PRESCHOOL_STAFF']}><PreschoolStaffDashboard /></RoleGuard>}
-          />
-          <Route
-            path="/member"
-            element={<RoleGuard allowedRoles={['MEMBER']}><MemberDashboard /></RoleGuard>}
-          />
-
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
   );

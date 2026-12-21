@@ -4203,3 +4203,105 @@ line-height: 1.8;
 .cms-inline-link:hover {
   color: var(--color-crimson-dark, #5e1111);
 }
+
+/* === SMOOTH PAGE TRANSITION === */
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: pageFadeSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* === TWO-COLUMN SECTION (TIME & LOCATION, DRIVING DIRECTIONS) === */
+.cms-two-col {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px;
+}
+
+.cms-two-col-heading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 28px;
+}
+
+.cms-two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 64px;
+  align-items: start;
+}
+
+.cms-two-col-item {
+  min-width: 0;
+}
+
+.cms-two-col-subheading {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #111111;
+  margin: 0 0 14px;
+}
+
+.cms-two-col-item .cms-prose {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #1f1f1f;
+  white-space: pre-line;
+}
+
+.cms-two-col-list {
+  list-style-type: circle;
+  padding-left: 24px;
+  margin: 4px 0 0;
+}
+
+.cms-two-col-list li {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #1f1f1f;
+  margin-bottom: 14px;
+}
+
+.cms-two-col-list a,
+.cms-two-col-item .cms-prose a {
+  color: var(--color-crimson, #7a1818);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.cms-two-col-list a:hover,
+.cms-two-col-item .cms-prose a:hover {
+  color: var(--color-crimson-dark, #5e1111);
+}
+
+/* Stack cleanly on tablets and phones */
+@media (max-width: 768px) {
+  .cms-two-col {
+    padding: 28px 16px;
+  }
+  .cms-two-col-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

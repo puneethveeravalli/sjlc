@@ -5,8 +5,8 @@ import SiteFooter from '../components/SiteFooter';
 import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
-  const [email, setEmail] = useState('admin@example.com');
-  const [password, setPassword] = useState('Admin@16090912');
+ const [email, setEmail] = useState('');
+const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -50,35 +50,41 @@ export default function Login() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Email</label>
-              <input
-                type="email"
-                className="form-control"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@sjlc.com"
-              />
-            </div>
+          <form onSubmit={handleSubmit} autoComplete="off">
+  <div className="form-group">
+    <label htmlFor="login-email">Email</label>
+    <input
+      id="login-email"
+      className="form-control"
+      type="email"
+      name="email"
+      value={email}
+      onChange={(e) => setEmail(e.target.value)}
+      placeholder="Enter your email"
+      autoComplete="off"
+      required
+    />
+  </div>
 
-            <div className="form-group">
-              <label>Password</label>
-              <input
-                type="password"
-                className="form-control"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
-              />
-            </div>
+  <div className="form-group">
+    <label htmlFor="login-password">Password</label>
+    <input
+      id="login-password"
+      className="form-control"
+      type="password"
+      name="password"
+      value={password}
+      onChange={(e) => setPassword(e.target.value)}
+      placeholder="Enter your password"
+      autoComplete="new-password"
+      required
+    />
+  </div>
 
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-              Sign In
-            </button>
-          </form>
+  <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
+    Sign In
+  </button>
+</form>
         </div>
       </main>
       <SiteFooter />
