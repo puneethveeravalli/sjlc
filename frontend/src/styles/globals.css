@@ -2340,6 +2340,47 @@ line-height: 1.8;
 .cms-team-btn:hover {
   background: #541010;
 }
+/* =========================================================
+   Our Team — 180° Rotate-In Photo Reveal Animation
+   ========================================================= */
+
+@keyframes sjlcTeamFlipIn {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateY(180deg) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(800px) rotateY(0deg) scale(1);
+  }
+}
+
+/* =========================================================
+   Our Team — 180° Rotate on Hover Only
+   ========================================================= */
+
+.cms-team-avatar-wrap {
+  perspective: 800px;
+}
+
+.cms-team-avatar {
+  display: block;
+  transform: perspective(800px) rotateY(0deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+/* Rotates 180° smoothly when cursor is placed on the image */
+.cms-team-avatar-wrap:hover .cms-team-avatar {
+  transform: perspective(800px) rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cms-team-avatar {
+    transition: none;
+  }
+}
+
 
 @media (max-width: 900px) {
   .cms-team-grid {
@@ -4313,4 +4354,597 @@ line-height: 1.8;
 
 .sjlc-footer-social-row {
   gap: 52px; 
+}
+
+
+@keyframes sjlcEditorialFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cms-home-events .cms-home-events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 36px;
+  align-items: stretch;
+}
+
+/* Keep the flat, borderless original look */
+.cms-home-events .cms-home-event-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+  opacity: 0;
+  animation: sjlcEditorialFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered entrance */
+.cms-home-events .cms-home-event-card:nth-child(1) { animation-delay: 0.05s; }
+.cms-home-events .cms-home-event-card:nth-child(2) { animation-delay: 0.16s; }
+.cms-home-events .cms-home-event-card:nth-child(3) { animation-delay: 0.27s; }
+.cms-home-events .cms-home-event-card:nth-child(n+4) { animation-delay: 0.36s; }
+
+/* Remove any previous top bar */
+.cms-home-events .cms-home-event-card::before {
+  display: none;
+}
+
+/* Image frame with subtle zoom & soft shadow on hover only */
+.cms-home-events .cms-home-event-media {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: 0 0 20px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cms-home-events .cms-home-event-card:hover .cms-home-event-media {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.cms-home-events .cms-home-event-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cms-home-events .cms-home-event-card:hover .cms-home-event-img {
+  transform: scale(1.05);
+}
+
+/* Keep text flush with image edges (no extra card padding) */
+.cms-home-events .cms-home-event-title,
+.cms-home-events .cms-home-event-meta,
+.cms-home-events .cms-home-event-location,
+.cms-home-events .cms-home-event-desc,
+.cms-home-events .cms-home-event-actions {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Title subtly shifts to brand crimson on hover */
+.cms-home-events .cms-home-event-title {
+  text-align: center;
+  margin: 0 0 14px 0;
+  transition: color 0.3s ease;
+}
+
+.cms-home-events .cms-home-event-card:hover .cms-home-event-title {
+  color: var(--primary-color, #7a1818);
+}
+
+/* Pin icon gentle bounce on hover */
+.cms-home-events .cms-home-event-pin {
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cms-home-events .cms-home-event-card:hover .cms-home-event-pin {
+  transform: translateY(-2px) scale(1.12);
+}
+
+/* Keep all LEARN MORE buttons perfectly aligned on one row */
+.cms-home-events .cms-home-event-actions {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.cms-home-events .cms-home-event-btn {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.cms-home-events .cms-home-event-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(122, 24, 24, 0.25);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cms-home-events .cms-home-event-card {
+    animation: none;
+    opacity: 1;
+    transition: none;
+  }
+  .cms-home-events .cms-home-event-media,
+  .cms-home-events .cms-home-event-img,
+  .cms-home-events .cms-home-event-title,
+  .cms-home-events .cms-home-event-pin,
+  .cms-home-events .cms-home-event-btn {
+    transition: none;
+  }
+}
+
+.cms-home-events .cms-home-event-meta {
+  color: #2b2121;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+
+.cms-home-events .cms-home-event-location {
+  color: #2b2121;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  opacity: 1;
+}
+
+/* Make the location pin icon match your brand crimson & pop brighter */
+.cms-home-events .cms-home-event-pin {
+  color: var(--primary-color, #7a1818);
+  opacity: 1;
+}
+
+/* Optional: subtle crisp underline divider below date/location for structure */
+.cms-home-events .cms-home-event-meta,
+.cms-home-events .cms-home-event-location {
+  border-bottom-color: rgba(122, 24, 24, 0.18);
+}
+
+/* =========================================================
+   Header & Navigation Bar — Modern & Professional Design
+   ========================================================= */
+
+/* Sticky glassmorphic header with refined bottom hairline */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(122, 24, 24, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Subtle gold-crimson top accent strip */
+.site-header::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color, #7a1818) 0%,
+    var(--accent-color, #c6a15b) 50%,
+    var(--primary-color, #7a1818) 100%
+  );
+}
+
+/* Inner nav alignment */
+.site-header nav,
+.site-header .header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Nav links with animated center-out underline */
+.site-header nav a,
+.site-header nav button,
+.site-header .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2b2121;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header nav a::after,
+.site-header nav button::after,
+.site-header .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--primary-color, #7a1818),
+    var(--accent-color, #c6a15b)
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header nav a:hover,
+.site-header nav button:hover,
+.site-header .nav-link:hover,
+.site-header nav a.active,
+.site-header .nav-link.active {
+  color: var(--primary-color, #7a1818);
+  background-color: rgba(122, 24, 24, 0.04);
+}
+
+.site-header nav a:hover::after,
+.site-header nav button:hover::after,
+.site-header .nav-link:hover::after,
+.site-header nav a.active::after,
+.site-header .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Logo smooth hover polish */
+.site-header .site-logo img,
+.site-header a img {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header .site-logo:hover img,
+.site-header a:hover img {
+  transform: scale(1.03);
+}
+
+/* Polished pill CTA button (e.g., Contact Us / Portal Login) */
+.site-header .btn,
+.site-header .btn-outline,
+.site-header .btn-primary,
+.site-header a[href="/contact"] {
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--primary-color, #7a1818);
+  color: var(--primary-color, #7a1818);
+  background: transparent;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.site-header .btn:hover,
+.site-header .btn-outline:hover,
+.site-header .btn-primary:hover,
+.site-header a[href="/contact"]:hover {
+  background: var(--primary-color, #7a1818);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(122, 24, 24, 0.22);
+}
+
+/* Prevent the nav underline from appearing on the pill button */
+.site-header a[href="/contact"]::after,
+.site-header .btn::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header nav a,
+  .site-header nav a::after,
+  .site-header a[href="/contact"],
+  .site-header .btn {
+    transition: none;
+  }
+}
+
+/* Dropdown container card */
+.site-header nav ul ul,
+.site-header .dropdown-menu,
+.site-header .nav-dropdown,
+.site-header [class*="dropdown"] {
+  padding: 6px 0 !important;
+  min-width: 240px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Force every dropdown link/item to span 100% of the card width */
+.site-header nav ul ul li,
+.site-header .dropdown-menu li,
+.site-header .nav-dropdown li,
+.site-header [class*="dropdown"] li {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header nav ul ul a,
+.site-header .dropdown-menu a,
+.site-header .nav-dropdown a,
+.site-header [class*="dropdown"] a {
+  display: flex !important;
+  align-items: center;
+  width: 100% !important;
+  box-sizing: border-box;
+  padding: 12px 20px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  text-decoration: none;
+  color: #2b2121;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    padding-left 0.22s ease;
+}
+
+/* Remove the short top-level underline inside the dropdown */
+.site-header nav ul ul a::after,
+.site-header .dropdown-menu a::after,
+.site-header .nav-dropdown a::after,
+.site-header [class*="dropdown"] a::after {
+  display: none !important;
+}
+
+/* Full-width hover fill + crisp left accent bar */
+.site-header nav ul ul a:hover,
+.site-header .dropdown-menu a:hover,
+.site-header .nav-dropdown a:hover,
+.site-header [class*="dropdown"] a:hover {
+  background-color: rgba(122, 24, 24, 0.06) !important;
+  color: var(--primary-color, #7a1818) !important;
+  padding-left: 24px !important;
+  box-shadow: inset 3px 0 0 var(--accent-color, #c6a15b);
+}
+
+/* =========================================================
+   Featured Sermon Split-Banner — Polished Hover Animation
+   ========================================================= */
+
+/* Smooth container prep */
+.cms-featured-sermon-row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Foreground sermon card image frame */
+.cms-featured-sermon-card-link {
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cms-featured-sermon-card-img {
+  display: block;
+  transform: scale(1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle dark-side ambient glow & cursor polish */
+.cms-featured-sermon-right {
+  position: relative;
+  transition: background-color 0.4s ease;
+}
+
+/* Expandable divider lines around "FEATURED SERMON" */
+.cms-featured-badge-line {
+  display: inline-block;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+/* Left line expands outward to the left */
+.cms-featured-badge-wrap .cms-featured-badge-line:first-child {
+  transform-origin: right center;
+}
+
+/* Right line expands outward to the right */
+.cms-featured-badge-wrap .cms-featured-badge-line:last-child {
+  transform-origin: left center;
+}
+
+/* Subtle shift on badge text & title */
+.cms-featured-badge {
+  transition: color 0.35s ease, letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cms-featured-sermon-title {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+}
+
+/* -------- Hover Trigger (works on either half of the banner) -------- */
+
+.cms-featured-sermon-row:hover .cms-featured-sermon-card-img {
+  transform: scale(1.055);
+}
+
+.cms-featured-sermon-row:hover .cms-featured-sermon-card-link {
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+}
+
+.cms-featured-sermon-row:hover .cms-featured-badge-line {
+  transform: scaleX(1.65);
+  background-color: var(--accent-color, #c6a15b);
+  opacity: 1;
+}
+
+.cms-featured-sermon-row:hover .cms-featured-badge {
+  color: var(--accent-color, #c6a15b);
+  letter-spacing: 0.14em;
+}
+
+.cms-featured-sermon-row:hover .cms-featured-sermon-title {
+  transform: translateY(-2px);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .cms-featured-sermon-card-link,
+  .cms-featured-sermon-card-img,
+  .cms-featured-badge-line,
+  .cms-featured-badge,
+  .cms-featured-sermon-title {
+    transition: none;
+  }
+}
+
+/* Keep the desktop flex row ONLY on wider screens */
+@media (max-width: 1024px) {
+  .site-header {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  /* Hide the desktop nav bar when closed on mobile */
+  .site-header nav:not(.open):not(.is-open),
+  .site-header .header-nav:not(.open):not(.is-open) {
+    display: none;
+  }
+
+  /* When the hamburger menu IS open, stack links cleanly vertically */
+  .site-header nav.open,
+  .site-header nav.is-open,
+  .site-header .header-nav.open,
+  .site-header .header-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+    padding: 12px 16px 20px;
+    background: #ffffff;
+    border-top: 1px solid rgba(122, 24, 24, 0.08);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+  }
+
+  .site-header nav a,
+  .site-header nav button,
+  .site-header .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 12px 14px;
+    box-sizing: border-box;
+  }
+
+  /* Remove the desktop bottom-center underline on mobile links */
+  .site-header nav a::after,
+  .site-header nav button::after,
+  .site-header .nav-link::after {
+    display: none;
+  }
+}
+
+/* Also prevent any horizontal overflow on the whole page */
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  /* Keep side breathing room on every page container */
+  .container,
+  .cms-public-section,
+  .cms-worship,
+  .cms-sermons-section,
+  .cms-blog-section,
+  .cms-updates-section,
+  .cms-team-section,
+  .cms-links-section,
+  .cms-two-col,
+  .cms-schedule-groups,
+  .cms-video-section,
+  .contact-hero-inner,
+  .contact-split-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+  }
+
+  /* Comfortable vertical spacing between sections */
+  .cms-public-section,
+  .cms-sermons-section,
+  .cms-blog-section,
+  .cms-updates-section,
+  .cms-home-events {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  /* Keep Contact form & info panels padded inside the split card */
+  .contact-info-panel,
+  .contact-form-panel {
+    padding: 28px 20px;
+  }
+
+  /* Prevent images, tables, or iframes from overflowing sideways */
+  .cms-public-section img,
+  .cms-public-section video,
+  .cms-public-section iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .container,
+  .cms-public-section,
+  .cms-worship,
+  .cms-sermons-section,
+  .cms-blog-section,
+  .cms-updates-section,
+  .cms-team-section,
+  .cms-links-section,
+  .cms-two-col,
+  .cms-schedule-groups,
+  .cms-video-section,
+  .contact-hero-inner,
+  .contact-split-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
